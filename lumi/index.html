@@ -1,852 +1,502 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUMI — Ofertas com Inteligência</title>
-  <meta name="description" content="Transforme grupos em máquinas de vendas com automação inteligente de ofertas.">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg: #070a12;
-      --bg2: #0c0f1a;
-      --card: #141428;
-      --purple: #a855f7;
-      --purple-l: #c084fc;
-      --gold: #f5c542;
-      --text: #ffffff;
-      --muted: #a0a0b8;
-      --border: rgba(168, 85, 247, 0.22);
-    }
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { text-decoration: none; color: inherit; }
-    img { max-width: 100%; height: auto; display: block; }
-    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMI — Automação de ofertas para afiliados</title>
+<meta name="description" content="A LUMI encontra ofertas, escreve a divulgação e publica nos seus grupos de WhatsApp e Telegram, todos os dias. Sem fidelidade, com suporte em todos os planos.">
+<meta name="theme-color" content="#06070b">
+<link rel="icon" href="https://lumiofertasinteligentes.com.br/wp-content/uploads/2026/01/cropped-IMG_6257-2-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso saber programar ou ter conhecimento técnico?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A LUMI foi feita para ser simples e intuitiva. Você configura uma vez e ela trabalha sozinha."}}, {"@type": "Question", "name": "Funciona com quais plataformas?", "acceptedAnswer": {"@type": "Answer", "text": "Shopee, Mercado Livre, Amazon e Magalu (conforme o plano). Também envia para grupos de WhatsApp e Telegram."}}, {"@type": "Question", "name": "Posso cancelar quando quiser?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Não há fidelidade. Você pode cancelar a qualquer momento."}}, {"@type": "Question", "name": "Tem suporte?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Todos os planos incluem suporte para tirar dúvidas e ajudar na configuração."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06070b; --s1:#0b0d14; --s2:#10131c;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+  --tx:#eceef5; --mut:#8c92a7; --ac:#8b5cf6; --ac2:#b9a2ff; --ok:#34d399;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.08}
 
-    /* NAV */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(7, 10, 18, 0.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    nav .inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 72px; max-width: 1200px; margin: 0 auto; padding: 0 24px;
-    }
-    .logo { display: flex; align-items: center; gap: 12px; }
-    .logo img { width: 44px; height: 44px; border-radius: 50%; }
-    .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .logo-text strong { font-size: 1.1rem; letter-spacing: 0.03em; }
-    .logo-text small {
-      font-size: 9px; font-weight: 500; color: var(--muted);
-      letter-spacing: 0.05em; text-transform: uppercase;
-    }
-    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; }
-    .nav-links a { color: rgba(255,255,255,0.7); transition: color 0.2s; }
-    .nav-links a:hover { color: #fff; }
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:10px;font-size:15px;font-weight:500;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn-primary{background:var(--ac);color:#fff}
+.btn-primary:hover{background:#9d74f8}
+.btn-ghost{border-color:var(--line2);background:transparent}
+.btn-ghost:hover{border-color:var(--ac2);background:rgba(139,92,246,.08)}
+.btn:active{transform:translateY(1px)}
 
-    /* HERO - arte como FUNDO inteiro; texto e botão POR CIMA (como o oficial) */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      min-height: 640px;
-      display: flex;
-      align-items: center;
-      background-color: #05070f;
-      /* Imagem oficial como fundo da seção inteira */
-      background-image: url('https://lumiofertasinteligentes.com.br/wp-content/uploads/2026/01/hero-venda-LUMI-4.webp');
-      background-repeat: no-repeat;
-      background-position: right center;
-      background-size: auto 100%;
-    }
-    /* Gradiente escuro à esquerda para legibilidade do texto */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg,
-          rgba(5, 7, 15, 0.97) 0%,
-          rgba(5, 7, 15, 0.88) 28%,
-          rgba(5, 7, 15, 0.45) 48%,
-          rgba(5, 7, 15, 0.15) 62%,
-          transparent 75%),
-        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(10, 8, 30, 0.5) 0%, transparent 70%);
-      z-index: 1;
-      pointer-events: none;
-    }
-    /* Estrelas sutis */
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(1.5px 1.5px at 8% 18%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(1px 1px at 22% 55%, rgba(255,255,255,0.25), transparent),
-        radial-gradient(1.5px 1.5px at 40% 12%, rgba(255,255,255,0.3), transparent),
-        radial-gradient(1px 1px at 15% 78%, rgba(255,255,255,0.2), transparent);
-      background-size: 100% 100%;
-      opacity: 0.7;
-      z-index: 1;
-      pointer-events: none;
-    }
-    .hero .container {
-      position: relative;
-      z-index: 2;
-      max-width: 1200px;
-      width: 100%;
-    }
-    .hero-grid {
-      display: block;
-      padding: 90px 0 80px;
-    }
-    .hero-text {
-      max-width: 480px;
-      text-align: left;
-    }
-    .hero h1 {
-      font-size: clamp(1.95rem, 4.8vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.12;
-      margin-bottom: 22px;
-      letter-spacing: -0.02em;
-    }
-    .hero h1 .w { color: #ffffff; }
-    .hero h1 .p { color: #c084fc; }
-    .hero p {
-      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
-      color: rgba(255,255,255,0.75);
-      max-width: 420px;
-      margin-bottom: 32px;
-      line-height: 1.6;
-    }
-    /* Esconde a img — a arte já é o background */
-    .hero-art {
-      display: none;
-    }
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(6,7,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px;border-radius:50%;background:var(--s2);flex:none}
+.brand-t{display:flex;flex-direction:column;line-height:1.15}
+.brand-t strong{font-size:1.1rem;font-weight:600;letter-spacing:.03em}
+.brand-t small{font-size:9px;font-weight:500;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
+.links{display:flex;align-items:center;gap:30px;font-size:14px;color:var(--mut)}
+.links a:not(.btn){transition:color .2s}
+.links a:not(.btn):hover{color:var(--tx)}
+.links .btn{height:38px;padding:0 16px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line2);background:none;border-radius:10px;cursor:pointer;align-items:center;justify-content:center}
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #b06bff, #8b4dff);
-      color: #fff;
-      font-weight: 700;
-      padding: 16px 40px;
-      border-radius: 50px;
-      font-size: 15px;
-      transition: all 0.25s;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 30px rgba(139, 77, 255, 0.45);
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(139, 77, 255, 0.55);
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #eab308);
-      color: #111;
-      border-radius: 10px;
-      box-shadow: none;
-    }
-    .btn-gold:hover { box-shadow: 0 10px 30px rgba(245, 197, 66, 0.3); }
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 72% 20%,#000 0,transparent 72%);mask-image:radial-gradient(ellipse 70% 80% at 72% 20%,#000 0,transparent 72%);opacity:.9;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 80% 12%,rgba(139,92,246,.2),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;padding-top:96px;padding-bottom:104px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.14)}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);font-weight:500;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--ac2)}
+.hero .lead{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--mut);max-width:30em;margin-bottom:34px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.assure{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap}
+.assure span{display:inline-flex;align-items:center;gap:8px}
+.assure svg{color:var(--ok)}
 
-    @media (max-width: 900px) {
-      .hero {
-        min-height: auto;
-        background-position: center top;
-        background-size: cover;
-      }
-      .hero::before {
-        background:
-          linear-gradient(180deg,
-            rgba(5, 7, 15, 0.55) 0%,
-            rgba(5, 7, 15, 0.85) 45%,
-            rgba(5, 7, 15, 0.97) 100%);
-      }
-      .hero-grid { padding: 48px 0 56px; }
-      .hero-text {
-        max-width: 100%;
-        text-align: center;
-        margin: 0 auto;
-      }
-      .hero p { margin-left: auto; margin-right: auto; }
-    }
+/* imagem do hero (interface) */
+.viz{margin:0}
+.shot{position:relative;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#05070f;aspect-ratio:5/4;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(139,92,246,.08)}
+.shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);pointer-events:none}
+.shot>img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+.shot .fallback{display:none;position:absolute;inset:0;border:0;border-radius:0;overflow:auto}
+.shot.fail>img{display:none}
+.shot.fail .fallback{display:block}
+.shot.fail{aspect-ratio:auto}
+.shot.fail .fallback{position:static}
+/* console (reserva caso a imagem não carregue) */
+.console{position:relative;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,var(--s2),var(--s1));box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(139,92,246,.06)}
+.console-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.console-h .live{display:inline-flex;align-items:center;gap:8px;color:var(--ok)}
+.console-h .live i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.pipe{padding:6px 0}
+.pipe li{position:relative;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pipe li:last-child{border-bottom:0}
+.pipe .k{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.pipe b{display:block;font-weight:500;font-size:14.5px;letter-spacing:-.01em}
+.pipe small{display:block;color:var(--mut);font-size:12.5px}
+.pipe .chip{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border:1px solid var(--line2);border-radius:99px;color:var(--mut)}
+.pipe .bar{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.pipe li{animation:rowOn 8s linear infinite}
+.pipe li .bar{animation:fill 8s linear infinite}
+.pipe li:nth-child(1),.pipe li:nth-child(1) .bar{animation-delay:0s}
+.pipe li:nth-child(2),.pipe li:nth-child(2) .bar{animation-delay:2s}
+.pipe li:nth-child(3),.pipe li:nth-child(3) .bar{animation-delay:4s}
+.pipe li:nth-child(4),.pipe li:nth-child(4) .bar{animation-delay:6s}
+@keyframes rowOn{0%{background:rgba(139,92,246,.1)}24%{background:rgba(139,92,246,.1)}26%,100%{background:transparent}}
+@keyframes fill{0%{width:0}24%{width:100%}26%,100%{width:0}}
+.groups{border-top:1px solid var(--line);padding:14px 18px 16px}
+.groups p{margin-bottom:10px}
+.groups li{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:7px 0;color:#c9cde0}
+.groups li span{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--ok);letter-spacing:.04em}
+.cap{margin-top:12px;text-align:right}
 
-    /* SECTIONS */
-    section { padding: 70px 0; }
-    .section-title {
-      font-size: clamp(1.4rem, 3.5vw, 2rem);
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .section-sub {
-      text-align: center;
-      color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto 40px;
-      font-size: 15px;
-    }
+/* strip plataformas */
+.strip{border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;align-items:center;gap:28px 40px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.strip ul{display:flex;gap:10px 28px;flex-wrap:wrap;font-weight:500;letter-spacing:-.01em;color:#cfd3e4}
+.strip .note{margin-left:auto;font-size:12.5px;color:var(--mut)}
 
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-    .feature-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 22px;
-      text-align: center;
-      transition: 0.25s;
-    }
-    .feature-card:hover {
-      border-color: var(--purple);
-      transform: translateY(-3px);
-    }
-    .feature-card .icon { font-size: 32px; margin-bottom: 12px; }
-    .feature-card h3 { font-size: 1rem; margin-bottom: 6px; }
-    .feature-card p { font-size: 13px; color: var(--muted); }
+/* seções */
+section.s{padding:112px 0;border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.split .head{position:sticky;top:104px}
+.head .mono{display:block;margin-bottom:18px}
+.head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:18px}
+.head p{color:var(--mut);max-width:26em}
+.rows li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:26px 0;border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows .n{font-family:var(--mono);font-size:12px;color:var(--ac2);padding-top:5px}
+.rows .n:is(:lang(pt)){}
+.rows h3{font-size:1.2rem;margin-bottom:6px}
+.rows p{color:var(--mut);max-width:34em}
 
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      counter-reset: step;
-    }
-    .step {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 18px;
-      position: relative;
-    }
-    .step::before {
-      counter-increment: step;
-      content: counter(step);
-      position: absolute;
-      top: -12px;
-      left: 18px;
-      background: var(--purple);
-      color: #fff;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .step h3 { font-size: 0.95rem; margin: 8px 0 6px; }
-    .step p { font-size: 13px; color: var(--muted); }
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line2)}
+.steps li{position:relative;padding:0 28px 0 0}
+.sn{position:relative;display:inline-grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--bg);border:1px solid var(--ac);color:var(--ac2);font-family:var(--mono);font-size:11px;margin-bottom:26px}
+.steps h3{font-size:1.15rem;margin-bottom:8px}
+.steps p{color:var(--mut);font-size:14.5px}
+.center-cta{margin-top:56px}
 
-    .audience {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .audience-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .audience-card .check {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      background: var(--purple);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-    }
-    .audience-card h3 { font-size: 0.95rem; margin-bottom: 4px; }
-    .audience-card p { font-size: 13px; color: var(--muted); }
-    .not-for {
-      margin-top: 28px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .not-for span { color: #f87171; }
+/* antes/depois */
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:14px;overflow:hidden;margin-top:56px}
+.cmp>div{padding:34px}
+.cmp>div+div{border-left:1px solid var(--line2);background:linear-gradient(180deg,rgba(139,92,246,.07),transparent)}
+.cmp .mono{display:block;margin-bottom:20px}
+.cmp ul li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.cmp ul li:first-child{border-top:0}
+.cmp .no li{color:var(--mut)}
+.cmp .no li::before{content:"";flex:none;width:12px;height:1px;background:var(--mut);margin-top:12px}
+.cmp .yes li svg{flex:none;color:var(--ok);margin-top:5px}
+.notfor{margin-top:34px;color:var(--mut);font-size:14.5px;border-left:2px solid var(--line2);padding-left:16px;max-width:36em}
+.notfor b{color:var(--tx);font-weight:500}
 
-    .problem-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 36px 28px;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-    .problem-box h3 {
-      font-size: 1.15rem;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    .problem-list { list-style: none; margin-bottom: 20px; }
-    .problem-list li {
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      font-size: 14px;
-      color: var(--muted);
-      display: flex;
-      gap: 10px;
-    }
-    .problem-list li:last-child { border-bottom: none; }
-    .problem-list .x { color: #f87171; }
-    .solution {
-      text-align: center;
-      font-weight: 600;
-      color: var(--purple-l);
-      font-size: 15px;
-    }
+/* planos */
+.tablist{display:inline-flex;padding:4px;border:1px solid var(--line2);border-radius:12px;background:var(--s1);margin:40px 0 36px;flex-wrap:wrap}
+.tablist button{height:40px;padding:0 20px;border:0;background:none;border-radius:8px;color:var(--mut);font-size:14px;font-weight:500;cursor:pointer;transition:color .2s,background .2s}
+.tablist button:hover{color:var(--tx)}
+.tablist button[aria-selected="true"]{background:var(--s2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plans[hidden]{display:none}
+.plan{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:14px;padding:30px 28px;background:var(--s1)}
+.plan.featured{border-color:var(--ac);background:linear-gradient(180deg,rgba(139,92,246,.1),var(--s1) 55%)}
+.plan-top{min-height:28px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan h3{font-size:1.15rem}
+.plan-flag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac2);border:1px solid rgba(185,162,255,.4);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.plan-sub{color:var(--mut);font-size:14px;margin-top:4px}
+.plan-price{display:flex;align-items:baseline;gap:6px;margin-top:26px;font-variant-numeric:tabular-nums}
+.plan-price .cur{font-size:1.05rem;color:var(--mut)}
+.plan-price .val{font-size:clamp(2.2rem,3.6vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.plan-price .per{color:var(--mut);font-size:.95rem}
+.plan-eq{height:22px;margin-top:8px;color:var(--mut);font-size:13.5px}
+.plan ul{margin:22px 0 28px;border-top:1px solid var(--line);flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:#cfd3e4}
+.plan li svg{flex:none;color:var(--ac2);margin-top:5px}
+.plan .btn{width:100%}
+.plans-note{margin-top:22px;color:var(--mut);font-size:13.5px}
 
-    .planos { background: var(--bg2); }
-    .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 36px;
-      flex-wrap: wrap;
-    }
-    .tab {
-      padding: 10px 20px;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .tab.active, .tab:hover {
-      background: var(--purple);
-      color: #fff;
-      border-color: var(--purple);
-    }
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .plan-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 22px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: 0.25s;
-    }
-    .plan-card.featured {
-      border-color: var(--purple);
-      box-shadow: 0 0 40px rgba(168, 85, 247, 0.15);
-    }
-    .plan-card.featured::before {
-      content: 'MAIS POPULAR';
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--purple);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 20px;
-      letter-spacing: 0.5px;
-    }
-    .plan-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
-    .plan-price {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--purple-l);
-      margin: 8px 0 4px;
-    }
-    .plan-price small {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .plan-period {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    .plan-features { list-style: none; flex: 1; margin-bottom: 20px; }
-    .plan-features li {
-      font-size: 13px;
-      padding: 6px 0;
-      color: var(--muted);
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-    }
-    .plan-features li::before {
-      content: '✓';
-      color: var(--purple-l);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .plan-card .btn {
-      width: 100%;
-      justify-content: center;
-      font-size: 14px;
-      padding: 12px;
-      border-radius: 12px;
-    }
+/* faq */
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:1.08rem;font-weight:500;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--tx),var(--tx)) center/12px 1.5px no-repeat,linear-gradient(var(--tx),var(--tx)) center/1.5px 12px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 40px 26px 0;max-width:38em}
 
-    .cta-final {
-      text-align: center;
-      padding: 60px 0;
-      background: radial-gradient(ellipse at 50% 100%, #1e1040 0%, var(--bg) 70%);
-    }
-    .cta-final h2 {
-      font-size: clamp(1.3rem, 3vw, 1.8rem);
-      margin-bottom: 12px;
-    }
-    .cta-final p {
-      color: var(--muted);
-      margin-bottom: 24px;
-      font-size: 15px;
-    }
+/* cta final */
+.final{position:relative;overflow:hidden;padding:128px 0;text-align:left}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 360px at 85% 100%,rgba(139,92,246,.22),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%);pointer-events:none}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(2rem,4.6vw,3.6rem);max-width:15em;margin-bottom:20px}
+.final p{color:var(--mut);margin-bottom:32px;max-width:30em}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 20px;
-      text-align: center;
-      font-size: 12px;
-      color: #555;
-    }
+/* reveal */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .steps li:nth-child(2){transition-delay:.08s}.js .steps li:nth-child(3){transition-delay:.16s}.js .steps li:nth-child(4){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .pipe li,.pipe li .bar,.console-h .live i{animation:none}
+}
 
-    .menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 24px;
-      cursor: pointer;
-    }
-    @media (max-width: 700px) {
-      .nav-links { display: none; }
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: var(--bg2);
-        padding: 20px;
-        gap: 16px;
-        border-bottom: 1px solid var(--border);
-      }
-      .menu-btn { display: block; }
-      section { padding: 50px 0; }
-    }
-  </style>
+/* responsivo */
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:48px;padding-top:64px;padding-bottom:72px}
+  .split{grid-template-columns:1fr;gap:40px}
+  .split .head{position:static}
+  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
+  .steps::before{display:none}
+  .plans{grid-template-columns:1fr}
+  section.s{padding:80px 0}
+  .strip .note{margin-left:0}
+}
+@media(max-width:700px){
+  .burger{display:inline-flex}
+  .links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:18px 24px 24px;flex-direction:column;align-items:stretch;gap:4px}
+  .links.open{display:flex}
+  .links a:not(.btn){padding:12px 0;border-bottom:1px solid var(--line);color:var(--tx);font-size:16px}
+  .links .btn{margin-top:14px;height:48px}
+  .steps{grid-template-columns:1fr}
+  .cmp{grid-template-columns:1fr}
+  .cmp>div+div{border-left:0;border-top:1px solid var(--line2)}
+  .cmp>div{padding:26px}
+  .final{padding:88px 0}
+  .tablist{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .cta-row .btn{flex:1}
+}
+</style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
-<!-- NAV -->
-<nav>
-  <div class="container inner">
-    <a href="#" class="logo">
-      <img src="https://lumiofertasinteligentes.com.br/wp-content/uploads/2026/01/cropped-IMG_6257-2-192x192.png" alt="LUMI">
-      <span class="logo-text">
-        <strong>LUMI</strong>
-        <small>Ofertas com Inteligência</small>
-      </span>
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="LUMI, início">
+      <img src="https://lumiofertasinteligentes.com.br/wp-content/uploads/2026/01/cropped-IMG_6257-2-192x192.png" alt="LUMI" width="44" height="44">
+      <span class="brand-t"><strong>LUMI</strong><small>Ofertas com Inteligência</small></span>
     </a>
-    <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
-    <div class="nav-links">
-      <a href="#solucoes">Soluções</a>
-      <a href="#planos">Planos</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="links">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="links" id="links" aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#para-quem">Para quem</a>
       <a href="#faq">FAQ</a>
-    </div>
+      <a href="#planos" class="btn btn-primary">Ver planos</a>
+    </nav>
   </div>
-</nav>
+</header>
 
+<main id="top">
 <!-- HERO -->
 <section class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-text">
-        <h1>
-          <span class="w">Transforme grupos em</span><br>
-          <span class="p">máquinas de vendas</span><br>
-          <span class="w">com</span> <span class="p">automação</span><br>
-          <span class="p">inteligente de ofertas.</span>
-        </h1>
-        <p>A LUMI encontra, cria e divulga ofertas automaticamente para você — enquanto você foca no que realmente importa: escala e lucro como afiliado.</p>
-        <a href="#planos" class="btn">QUERO USAR A LUMI →</a>
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow mono"><i></i>Automação de ofertas para afiliados</span>
+      <h1>Suas ofertas nos grupos, <em>todo dia</em>, sem você postar.</h1>
+      <p class="lead">A LUMI encontra as ofertas, escreve a divulgação e publica nos seus grupos de WhatsApp e Telegram. Você configura uma vez e usa o tempo para escalar.</p>
+      <div class="cta-row">
+        <a href="#planos" class="btn btn-primary">Ver planos</a>
+        <a href="#como-funciona" class="btn btn-ghost">Como funciona</a>
       </div>
-      <div class="hero-art">
-        <img src="https://lumiofertasinteligentes.com.br/wp-content/uploads/2026/01/hero-venda-LUMI-4.webp" alt="LUMI — Automação de ofertas" width="620" loading="eager">
+      <div class="assure mono">
+        <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem fidelidade</span>
+        <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Suporte em todos os planos</span>
       </div>
     </div>
+
+    <figure class="viz">
+      <div class="shot" id="shot">
+        <img src="https://lumiofertasinteligentes.com.br/wp-content/uploads/2026/01/hero-venda-LUMI-4.webp" alt="Interface da LUMI: ofertas, filas e grupos em um só painel" decoding="async" fetchpriority="high"
+             onerror="document.getElementById('shot').classList.add('fail')">
+        <div class="console fallback" aria-hidden="true">
+        <div class="console-h"><span class="mono">lumi / fila de ofertas</span><span class="mono live"><i></i>ativo</span></div>
+        <ul class="pipe">
+          <li><span class="k">01</span><div><b>Buscar ofertas</b><small>Shopee · Mercado Livre · Amazon · Magalu</small></div><span class="chip">busca</span><span class="bar"></span></li>
+          <li><span class="k">02</span><div><b>Gerar texto</b><small>Divulgação pronta para cada oferta</small></div><span class="chip">texto</span><span class="bar"></span></li>
+          <li><span class="k">03</span><div><b>Organizar na fila</b><small>Grupos e horários que você definiu</small></div><span class="chip">fila</span><span class="bar"></span></li>
+          <li><span class="k">04</span><div><b>Publicar</b><small>WhatsApp e Telegram</small></div><span class="chip">envio</span><span class="bar"></span></li>
+        </ul>
+        <div class="groups">
+          <p class="mono">Grupos</p>
+          <ul>
+            <li>Grupo de ofertas 01<span>enviado</span></li>
+            <li>Grupo de ofertas 02<span>enviado</span></li>
+            <li>Grupo de ofertas 03<span>na fila</span></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+      <figcaption class="cap mono">Interface da ferramenta</figcaption>
+    </figure>
   </div>
 </section>
 
+<!-- plataformas -->
+<div class="strip">
+  <div class="wrap">
+    <span class="mono">Integra com</span>
+    <ul><li>Shopee</li><li>Mercado Livre</li><li>Amazon</li><li>Magalu</li><li>WhatsApp</li><li>Telegram</li></ul>
+    <span class="note">Magalu e Telegram conforme o plano.</span>
+  </div>
+</div>
+
 <!-- O QUE É -->
-<section id="solucoes">
-  <div class="container">
-    <h2 class="section-title">O que é a LUMI?</h2>
-    <p class="section-sub">Automação completa com IA criada para afiliados e gestores de grupos que querem vender todos os dias no piloto automático.</p>
-    <div class="features">
-      <div class="feature-card">
-        <div class="icon">📢</div>
-        <h3>Divulgar todos os dias</h3>
-        <p>Ofertas publicadas automaticamente nos seus grupos, sem você precisar postar.</p>
-      </div>
-      <div class="feature-card">
-        <div class="icon">⚡</div>
-        <h3>Grupos sempre ativos</h3>
-        <p>Mantenha engajamento e vendas constantes, mesmo quando você não está online.</p>
-      </div>
-      <div class="feature-card">
-        <div class="icon">⏱️</div>
-        <h3>Economize tempo</h3>
-        <p>Elimine o trabalho manual repetitivo de buscar, escrever e postar ofertas.</p>
-      </div>
-      <div class="feature-card">
-        <div class="icon">📈</div>
-        <h3>Escale resultados</h3>
-        <p>Gerencie dezenas de grupos e números sem depender de esforço diário.</p>
-      </div>
+<section class="s" id="solucoes">
+  <div class="wrap split">
+    <div class="head rv">
+      <span class="mono">01 — O que é</span>
+      <h2>Uma rotina de divulgação que roda sozinha.</h2>
+      <p>Automação criada para afiliados e gestores de grupos que querem vender todos os dias sem depender de postar na mão.</p>
     </div>
+    <ul class="rows rv"><li><span class="n">01</span><div><h3>Divulgação todos os dias</h3><p>Ofertas publicadas automaticamente nos seus grupos, sem você precisar postar.</p></div></li><li><span class="n">02</span><div><h3>Grupos sempre ativos</h3><p>Engajamento e vendas constantes, mesmo quando você não está online.</p></div></li><li><span class="n">03</span><div><h3>Menos trabalho manual</h3><p>Acabou a rotina de buscar, escrever e postar oferta por oferta.</p></div></li><li><span class="n">04</span><div><h3>Escala sem esforço diário</h3><p>Gerencie dezenas de grupos e números sem depender de esforço diário.</p></div></li></ul>
   </div>
 </section>
 
 <!-- COMO FUNCIONA -->
-<section style="background:var(--bg2)">
-  <div class="container">
-    <h2 class="section-title">Como a LUMI funciona na prática</h2>
-    <p class="section-sub">A LUMI trabalha por você 24h por dia. Você configura uma vez. Ela executa todos os dias.</p>
-    <div class="steps">
-      <div class="step">
-        <h3>Busca ofertas</h3>
-        <p>Encontra ofertas automaticamente nas plataformas (Shopee, ML, Amazon, Magalu).</p>
-      </div>
-      <div class="step">
-        <h3>Gera textos com IA</h3>
-        <p>Cria copy pronta e persuasiva para cada oferta, sem você escrever nada.</p>
-      </div>
-      <div class="step">
-        <h3>Organiza e publica</h3>
-        <p>Distribui as divulgações nos grupos e filas configurados por você.</p>
-      </div>
-      <div class="step">
-        <h3>Mantém ativo</h3>
-        <p>Seus grupos ficam vendendo de forma consistente, no piloto automático.</p>
-      </div>
+<section class="s" id="como-funciona">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="mono">02 — Como funciona</span>
+      <h2>Você configura uma vez. A LUMI executa todos os dias.</h2>
     </div>
-    <div style="text-align:center;margin-top:36px">
-      <a href="#planos" class="btn">QUERO USAR A LUMI →</a>
-    </div>
+    <ol class="steps"><li class="rv"><span class="sn">01</span><h3>Busca ofertas</h3><p>Encontra ofertas automaticamente nas plataformas: Shopee, Mercado Livre, Amazon e Magalu.</p></li><li class="rv"><span class="sn">02</span><h3>Gera os textos</h3><p>Cria com IA o texto de divulgação de cada oferta, sem você escrever nada.</p></li><li class="rv"><span class="sn">03</span><h3>Organiza e publica</h3><p>Distribui nos grupos e filas que você configurou.</p></li><li class="rv"><span class="sn">04</span><h3>Mantém ativo</h3><p>Seus grupos continuam recebendo ofertas com frequência, todos os dias.</p></li></ol>
+    <div class="center-cta rv"><a href="#planos" class="btn btn-primary">Ver planos</a></div>
   </div>
 </section>
 
 <!-- PARA QUEM -->
-<section>
-  <div class="container">
-    <h2 class="section-title">Para quem a LUMI é ideal?</h2>
-    <div class="audience">
-      <div class="audience-card">
-        <span class="check">✓</span>
-        <div>
-          <h3>Afiliados iniciantes</h3>
-          <p>Que querem consistência e não sabem por onde começar a divulgar.</p>
-        </div>
-      </div>
-      <div class="audience-card">
-        <span class="check">✓</span>
-        <div>
-          <h3>Afiliados avançados</h3>
-          <p>Que já vendem e querem escalar sem aumentar o trabalho manual.</p>
-        </div>
-      </div>
-      <div class="audience-card">
-        <span class="check">✓</span>
-        <div>
-          <h3>Gestores de grupos</h3>
-          <p>WhatsApp ou Telegram que precisam manter volume de ofertas diárias.</p>
-        </div>
-      </div>
-      <div class="audience-card">
-        <span class="check">✓</span>
-        <div>
-          <h3>Quem quer vender no automático</h3>
-          <p>Sem depender de postar manualmente todos os dias.</p>
-        </div>
-      </div>
+<section class="s" id="para-quem">
+  <div class="wrap split">
+    <div class="head rv">
+      <span class="mono">03 — Para quem</span>
+      <h2>Feita para quem divulga oferta todo dia.</h2>
+      <div class="notfor"><b>Não é para</b> quem espera ganho rápido sem estrutura, nem para quem não quer automatizar processos.</div>
     </div>
-    <p class="not-for">
-      <span>✗</span> Não é para quem quer “ganho rápido” sem estrutura<br>
-      <span>✗</span> Não é para quem não quer automatizar processos
-    </p>
+    <ul class="rows rv"><li><span class="n">→</span><div><h3>Afiliados iniciantes</h3><p>Que querem consistência e não sabem por onde começar a divulgar.</p></div></li><li><span class="n">→</span><div><h3>Afiliados avançados</h3><p>Que já vendem e querem escalar sem aumentar o trabalho manual.</p></div></li><li><span class="n">→</span><div><h3>Gestores de grupos</h3><p>De WhatsApp ou Telegram que precisam manter volume de ofertas diário.</p></div></li><li><span class="n">→</span><div><h3>Quem quer vender no automático</h3><p>Sem depender de postar manualmente todos os dias.</p></div></li></ul>
   </div>
 </section>
 
 <!-- PROBLEMA -->
-<section style="background:var(--bg2)">
-  <div class="container">
-    <h2 class="section-title">O problema que a LUMI resolve</h2>
-    <div class="problem-box">
-      <h3>Você já sabe que oferta vende. O problema é:</h3>
-      <ul class="problem-list">
-        <li><span class="x">✗</span> Falta de tempo para divulgar</li>
-        <li><span class="x">✗</span> Inconsistência nos grupos</li>
-        <li><span class="x">✗</span> Cansaço de postar manualmente</li>
-        <li><span class="x">✗</span> Dificuldade de manter frequência</li>
-      </ul>
-      <p class="solution">A LUMI resolve tudo isso com inteligência e automação.</p>
+<section class="s">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="mono">04 — O problema</span>
+      <h2>Você já sabe que oferta vende. O que falta é rotina.</h2>
+    </div>
+    <div class="cmp rv">
+      <div class="no"><span class="mono">Divulgando na mão</span><ul><li>Falta de tempo para divulgar</li><li>Inconsistência nos grupos</li><li>Cansaço de postar manualmente</li><li>Dificuldade de manter frequência</li></ul></div>
+      <div class="yes"><span class="mono" style="color:var(--ac2)">Com a LUMI</span><ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Divulgação rodando todos os dias</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos recebendo ofertas com regularidade</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nada de postar na mão</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frequência mantida pelas filas</span></li></ul></div>
     </div>
   </div>
 </section>
 
 <!-- PLANOS -->
-<section class="planos" id="planos">
-  <div class="container">
-    <h2 class="section-title">Planos de acesso à LUMI</h2>
-    <p class="section-sub">Escolha o plano ideal para o seu momento. Cancele quando quiser.</p>
-
-    <div class="tabs">
-      <button class="tab active" data-period="mensal" onclick="switchPeriod('mensal')">Mensal</button>
-      <button class="tab" data-period="trimestral" onclick="switchPeriod('trimestral')">Trimestral</button>
-      <button class="tab" data-period="semestral" onclick="switchPeriod('semestral')">Semestral</button>
-      <button class="tab" data-period="anual" onclick="switchPeriod('anual')">Anual</button>
+<section class="s" id="planos">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="mono">05 — Planos</span>
+      <h2>Escolha pelo tamanho da sua operação.</h2>
+      <p>O que muda entre os planos é o número de números conectados, grupos e automações. Cancele quando quiser.</p>
     </div>
-
-    <div class="plans-grid period-content" id="mensal">
-      <div class="plan-card">
-        <div class="plan-name">Afiliado Básico</div>
-        <div class="plan-price">R$ 97<small>/mês</small></div>
-        <div class="plan-period">1 número · 20 grupos</div>
-        <ul class="plan-features">
-          <li>1 Número conectado no WhatsApp</li>
-          <li>20 grupos no WhatsApp</li>
-          <li>Disparador em massa (Campanha)</li>
-          <li>3 Filas de ofertas</li>
-          <li>1 Monitoramento de ofertas</li>
-          <li>1 Espelhamento</li>
-          <li>Shopee, Mercado Livre e Amazon</li>
-          <li>Gerenciador de Grupos</li>
-          <li>1 Divulgador automático</li>
-          <li>1 Roteador de Envios</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/5iyyXOe?afid=rTBlpWvM" class="btn" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-
-      <div class="plan-card featured">
-        <div class="plan-name">Afiliado Pro</div>
-        <div class="plan-price">R$ 187<small>/mês</small></div>
-        <div class="plan-period">3 números · 50 grupos</div>
-        <ul class="plan-features">
-          <li>3 Números conectados no WhatsApp</li>
-          <li>50 Grupos no WhatsApp</li>
-          <li>Disparador em massa (Campanha)</li>
-          <li>6 Filas de ofertas</li>
-          <li>5 Monitoramentos de ofertas</li>
-          <li>5 Espelhamentos</li>
-          <li>Shopee, ML, Amazon, Magalu</li>
-          <li>50 Grupos no Telegram</li>
-          <li>8 Divulgadores automáticos</li>
-          <li>3 Roteadores de Envios</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/BZcBEAI?afid=rTBlpWvM" class="btn btn-gold" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-
-      <div class="plan-card">
-        <div class="plan-name">Afiliado Master</div>
-        <div class="plan-price">R$ 247<small>/mês</small></div>
-        <div class="plan-period">6 números · grupos ilimitados</div>
-        <ul class="plan-features">
-          <li>6 Números conectados no WhatsApp</li>
-          <li>Grupos ilimitados no WhatsApp</li>
-          <li>Disparador em massa (Campanha)</li>
-          <li>10 Filas de ofertas</li>
-          <li>10 Monitoramentos de ofertas</li>
-          <li>10 Espelhamentos</li>
-          <li>Shopee, ML, Amazon, Magalu</li>
-          <li>Grupos ilimitados no Telegram</li>
-          <li>10 Divulgadores automáticos</li>
-          <li>5 Roteadores de Envios</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/rSxiT3z?afid=rTBlpWvM" class="btn" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-    </div>
-
-    <div class="plans-grid period-content" id="trimestral" style="display:none">
-      <div class="plan-card">
-        <div class="plan-name">Afiliado Básico</div>
-        <div class="plan-price">R$ 261,90<small>/tri</small></div>
-        <div class="plan-period">≈ R$ 87/mês · 1 número · 20 grupos</div>
-        <ul class="plan-features">
-          <li>1 Número conectado no WhatsApp</li>
-          <li>20 grupos no WhatsApp</li>
-          <li>Disparador em massa · 3 Filas</li>
-          <li>1 Monitoramento + 1 Espelhamento</li>
-          <li>Shopee, Mercado Livre e Amazon</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/0Uob0rA?afid=rTBlpWvM" class="btn" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-      <div class="plan-card featured">
-        <div class="plan-name">Afiliado Pro</div>
-        <div class="plan-price">R$ 504,90<small>/tri</small></div>
-        <div class="plan-period">≈ R$ 168/mês · 3 números · 50 grupos</div>
-        <ul class="plan-features">
-          <li>3 Números · 50 grupos WhatsApp + Telegram</li>
-          <li>6 Filas · 5 Monitoramentos · 5 Espelhamentos</li>
-          <li>Shopee, ML, Amazon, Magalu</li>
-          <li>8 Divulgadores · 3 Roteadores</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/gOgfbPA?afid=rTBlpWvM" class="btn btn-gold" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-      <div class="plan-card">
-        <div class="plan-name">Afiliado Master</div>
-        <div class="plan-price">R$ 666,90<small>/tri</small></div>
-        <div class="plan-period">≈ R$ 222/mês · 6 números · ilimitado</div>
-        <ul class="plan-features">
-          <li>6 Números · Grupos ilimitados</li>
-          <li>10 Filas · 10 Monitoramentos · 10 Espelhamentos</li>
-          <li>Shopee, ML, Amazon, Magalu</li>
-          <li>10 Divulgadores · 5 Roteadores</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/ekVjArs?afid=rTBlpWvM" class="btn" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-    </div>
-
-    <div class="plans-grid period-content" id="semestral" style="display:none">
-      <div class="plan-card">
-        <div class="plan-name">Afiliado Básico</div>
-        <div class="plan-price">R$ 497<small>/sem</small></div>
-        <div class="plan-period">≈ R$ 83/mês</div>
-        <ul class="plan-features">
-          <li>Mesmos recursos do Básico mensal</li>
-          <li>1 Número · 20 grupos</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/yUkC1Um?afid=rTBlpWvM" class="btn" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-      <div class="plan-card featured">
-        <div class="plan-name">Afiliado Pro</div>
-        <div class="plan-price">R$ 953,70<small>/sem</small></div>
-        <div class="plan-period">≈ R$ 159/mês</div>
-        <ul class="plan-features">
-          <li>Mesmos recursos do Pro mensal</li>
-          <li>3 Números · 50 grupos</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/x9x6FL2?afid=rTBlpWvM" class="btn btn-gold" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-      <div class="plan-card">
-        <div class="plan-name">Afiliado Master</div>
-        <div class="plan-price">R$ 1.259,70<small>/sem</small></div>
-        <div class="plan-period">≈ R$ 210/mês</div>
-        <ul class="plan-features">
-          <li>Mesmos recursos do Master mensal</li>
-          <li>6 Números · Grupos ilimitados</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/HnKJjfC?afid=rTBlpWvM" class="btn" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-    </div>
-
-    <div class="plans-grid period-content" id="anual" style="display:none">
-      <div class="plan-card">
-        <div class="plan-name">Afiliado Básico</div>
-        <div class="plan-price">R$ 873<small>/ano</small></div>
-        <div class="plan-period">≈ R$ 73/mês</div>
-        <ul class="plan-features">
-          <li>Mesmos recursos do Básico mensal</li>
-          <li>1 Número · 20 grupos</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/cN0j3Td?afid=rTBlpWvM" class="btn" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-      <div class="plan-card featured">
-        <div class="plan-name">Afiliado Pro</div>
-        <div class="plan-price">R$ 1.683<small>/ano</small></div>
-        <div class="plan-period">≈ R$ 140/mês</div>
-        <ul class="plan-features">
-          <li>Mesmos recursos do Pro mensal</li>
-          <li>3 Números · 50 grupos</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/NYhNadY?afid=rTBlpWvM" class="btn btn-gold" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-      <div class="plan-card">
-        <div class="plan-name">Afiliado Master</div>
-        <div class="plan-price">R$ 2.223<small>/ano</small></div>
-        <div class="plan-period">≈ R$ 185/mês</div>
-        <ul class="plan-features">
-          <li>Mesmos recursos do Master mensal</li>
-          <li>6 Números · Grupos ilimitados</li>
-        </ul>
-        <a href="https://pay.kiwify.com.br/LQUj8KI?afid=rTBlpWvM" class="btn" target="_blank" rel="noopener">ASSINAR AGORA</a>
-      </div>
-    </div>
+    <div class="rv"><div class="tablist" role="tablist" aria-label="Período de cobrança"><button role="tab" id="tab-mensal" aria-controls="panel-mensal" aria-selected="true" tabindex="0" data-p="mensal">Mensal</button><button role="tab" id="tab-trimestral" aria-controls="panel-trimestral" aria-selected="false" tabindex="-1" data-p="trimestral">Trimestral</button><button role="tab" id="tab-semestral" aria-controls="panel-semestral" aria-selected="false" tabindex="-1" data-p="semestral">Semestral</button><button role="tab" id="tab-anual" aria-controls="panel-anual" aria-selected="false" tabindex="-1" data-p="anual">Anual</button></div><div class="plans" role="tabpanel" id="panel-mensal" aria-labelledby="tab-mensal"><article class="plan">
+  <header><div class="plan-top"><h3>Afiliado Básico</h3></div><p class="plan-sub">1 número · 20 grupos</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">97</span><span class="per">/mês</span></div>
+  <div class="plan-eq">&nbsp;</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 número conectado no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>20 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 monitoramento de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 espelhamento</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre e Amazon</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gerenciador de grupos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 divulgador automático</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 roteador de envios</span></li></ul>
+  <a class="btn btn-ghost" href="https://pay.kiwify.com.br/5iyyXOe?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Básico</a>
+</article><article class="plan featured">
+  <header><div class="plan-top"><h3>Afiliado Pro</h3><span class="plan-flag">Mais popular</span></div><p class="plan-sub">3 números · 50 grupos</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">187</span><span class="per">/mês</span></div>
+  <div class="plan-eq">&nbsp;</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 roteadores de envios</span></li></ul>
+  <a class="btn btn-primary" href="https://pay.kiwify.com.br/BZcBEAI?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Pro</a>
+</article><article class="plan">
+  <header><div class="plan-top"><h3>Afiliado Master</h3></div><p class="plan-sub">6 números · grupos ilimitados</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">247</span><span class="per">/mês</span></div>
+  <div class="plan-eq">&nbsp;</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 roteadores de envios</span></li></ul>
+  <a class="btn btn-ghost" href="https://pay.kiwify.com.br/rSxiT3z?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Master</a>
+</article></div><div class="plans" role="tabpanel" id="panel-trimestral" aria-labelledby="tab-trimestral" hidden><article class="plan">
+  <header><div class="plan-top"><h3>Afiliado Básico</h3></div><p class="plan-sub">1 número · 20 grupos</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">261,90</span><span class="per">/tri</span></div>
+  <div class="plan-eq">≈ R$ 87/mês</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 número conectado no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>20 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 monitoramento de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 espelhamento</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre e Amazon</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gerenciador de grupos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 divulgador automático</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 roteador de envios</span></li></ul>
+  <a class="btn btn-ghost" href="https://pay.kiwify.com.br/0Uob0rA?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Básico</a>
+</article><article class="plan featured">
+  <header><div class="plan-top"><h3>Afiliado Pro</h3><span class="plan-flag">Mais popular</span></div><p class="plan-sub">3 números · 50 grupos</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">504,90</span><span class="per">/tri</span></div>
+  <div class="plan-eq">≈ R$ 168/mês</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 roteadores de envios</span></li></ul>
+  <a class="btn btn-primary" href="https://pay.kiwify.com.br/gOgfbPA?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Pro</a>
+</article><article class="plan">
+  <header><div class="plan-top"><h3>Afiliado Master</h3></div><p class="plan-sub">6 números · grupos ilimitados</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">666,90</span><span class="per">/tri</span></div>
+  <div class="plan-eq">≈ R$ 222/mês</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 roteadores de envios</span></li></ul>
+  <a class="btn btn-ghost" href="https://pay.kiwify.com.br/ekVjArs?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Master</a>
+</article></div><div class="plans" role="tabpanel" id="panel-semestral" aria-labelledby="tab-semestral" hidden><article class="plan">
+  <header><div class="plan-top"><h3>Afiliado Básico</h3></div><p class="plan-sub">1 número · 20 grupos</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">497</span><span class="per">/sem</span></div>
+  <div class="plan-eq">≈ R$ 83/mês</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 número conectado no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>20 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 monitoramento de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 espelhamento</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre e Amazon</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gerenciador de grupos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 divulgador automático</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 roteador de envios</span></li></ul>
+  <a class="btn btn-ghost" href="https://pay.kiwify.com.br/yUkC1Um?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Básico</a>
+</article><article class="plan featured">
+  <header><div class="plan-top"><h3>Afiliado Pro</h3><span class="plan-flag">Mais popular</span></div><p class="plan-sub">3 números · 50 grupos</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">953,70</span><span class="per">/sem</span></div>
+  <div class="plan-eq">≈ R$ 159/mês</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 roteadores de envios</span></li></ul>
+  <a class="btn btn-primary" href="https://pay.kiwify.com.br/x9x6FL2?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Pro</a>
+</article><article class="plan">
+  <header><div class="plan-top"><h3>Afiliado Master</h3></div><p class="plan-sub">6 números · grupos ilimitados</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">1.259,70</span><span class="per">/sem</span></div>
+  <div class="plan-eq">≈ R$ 210/mês</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 roteadores de envios</span></li></ul>
+  <a class="btn btn-ghost" href="https://pay.kiwify.com.br/HnKJjfC?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Master</a>
+</article></div><div class="plans" role="tabpanel" id="panel-anual" aria-labelledby="tab-anual" hidden><article class="plan">
+  <header><div class="plan-top"><h3>Afiliado Básico</h3></div><p class="plan-sub">1 número · 20 grupos</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">873</span><span class="per">/ano</span></div>
+  <div class="plan-eq">≈ R$ 73/mês</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 número conectado no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>20 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 monitoramento de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 espelhamento</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre e Amazon</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gerenciador de grupos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 divulgador automático</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 roteador de envios</span></li></ul>
+  <a class="btn btn-ghost" href="https://pay.kiwify.com.br/cN0j3Td?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Básico</a>
+</article><article class="plan featured">
+  <header><div class="plan-top"><h3>Afiliado Pro</h3><span class="plan-flag">Mais popular</span></div><p class="plan-sub">3 números · 50 grupos</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">1.683</span><span class="per">/ano</span></div>
+  <div class="plan-eq">≈ R$ 140/mês</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 roteadores de envios</span></li></ul>
+  <a class="btn btn-primary" href="https://pay.kiwify.com.br/NYhNadY?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Pro</a>
+</article><article class="plan">
+  <header><div class="plan-top"><h3>Afiliado Master</h3></div><p class="plan-sub">6 números · grupos ilimitados</p></header>
+  <div class="plan-price"><span class="cur">R$</span><span class="val">2.223</span><span class="per">/ano</span></div>
+  <div class="plan-eq">≈ R$ 185/mês</div>
+  <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 roteadores de envios</span></li></ul>
+  <a class="btn btn-ghost" href="https://pay.kiwify.com.br/LQUj8KI?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Master</a>
+</article></div></div>
+    <p class="plans-note">Valores de cada período cobrados de uma vez. Pagamento processado pela Kiwify.</p>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq">
-  <div class="container" style="max-width:700px">
-    <h2 class="section-title">Perguntas Frequentes</h2>
-    <div style="margin-top:30px">
-      <details style="border-bottom:1px solid var(--border);padding:16px 0">
-        <summary style="cursor:pointer;font-weight:600;font-size:15px">Preciso saber programar ou ter conhecimento técnico?</summary>
-        <p style="margin-top:10px;color:var(--muted);font-size:14px">Não. A LUMI foi feita para ser simples e intuitiva. Você configura uma vez e ela trabalha sozinha.</p>
-      </details>
-      <details style="border-bottom:1px solid var(--border);padding:16px 0">
-        <summary style="cursor:pointer;font-weight:600;font-size:15px">Funciona com quais plataformas?</summary>
-        <p style="margin-top:10px;color:var(--muted);font-size:14px">Shopee, Mercado Livre, Amazon e Magalu (conforme o plano). Também envia para grupos de WhatsApp e Telegram.</p>
-      </details>
-      <details style="border-bottom:1px solid var(--border);padding:16px 0">
-        <summary style="cursor:pointer;font-weight:600;font-size:15px">Posso cancelar quando quiser?</summary>
-        <p style="margin-top:10px;color:var(--muted);font-size:14px">Sim. Não há fidelidade. Você pode cancelar a qualquer momento.</p>
-      </details>
-      <details style="border-bottom:1px solid var(--border);padding:16px 0">
-        <summary style="cursor:pointer;font-weight:600;font-size:15px">Tem suporte?</summary>
-        <p style="margin-top:10px;color:var(--muted);font-size:14px">Sim. Todos os planos incluem suporte para tirar dúvidas e ajudar na configuração.</p>
-      </details>
+<section class="s" id="faq">
+  <div class="wrap split">
+    <div class="head rv">
+      <span class="mono">06 — FAQ</span>
+      <h2>Perguntas frequentes.</h2>
     </div>
+    <div class="faq rv"><details><summary>Preciso saber programar ou ter conhecimento técnico?</summary><p>Não. A LUMI foi feita para ser simples e intuitiva. Você configura uma vez e ela trabalha sozinha.</p></details><details><summary>Funciona com quais plataformas?</summary><p>Shopee, Mercado Livre, Amazon e Magalu (conforme o plano). Também envia para grupos de WhatsApp e Telegram.</p></details><details><summary>Posso cancelar quando quiser?</summary><p>Sim. Não há fidelidade. Você pode cancelar a qualquer momento.</p></details><details><summary>Tem suporte?</summary><p>Sim. Todos os planos incluem suporte para tirar dúvidas e ajudar na configuração.</p></details></div>
   </div>
 </section>
 
 <!-- CTA FINAL -->
-<section class="cta-final">
-  <div class="container">
-    <h2>Pronto para colocar seus grupos no piloto automático?</h2>
-    <p>Comece agora e deixe a LUMI trabalhar por você 24 horas por dia.</p>
-    <a href="#planos" class="btn">QUERO USAR A LUMI →</a>
+<section class="final">
+  <div class="wrap rv">
+    <h2>Coloque a divulgação dos seus grupos para rodar.</h2>
+    <p>Escolha um plano, configure uma vez e deixe a LUMI publicar as ofertas todos os dias.</p>
+    <a href="#planos" class="btn btn-primary">Ver planos</a>
   </div>
 </section>
+</main>
 
 <footer>
-  <p>LUMI — Ofertas com Inteligência · Copyright © 2026</p>
+  <div class="wrap">
+    <span>LUMI — Ofertas com Inteligência</span>
+    <span>© 2026 · Todos os direitos reservados</span>
+  </div>
 </footer>
 
 <script>
-  function switchPeriod(period) {
-    document.querySelectorAll('.period-content').forEach(el => el.style.display = 'none');
-    document.getElementById(period).style.display = 'grid';
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelector('[data-period="' + period + '"]').classList.add('active');
+(function(){
+  /* menu mobile */
+  var b=document.getElementById('burger'),l=document.getElementById('links');
+  function setMenu(o){l.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
+  b.addEventListener('click',function(){setMenu(!l.classList.contains('open'))});
+  l.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  /* abas de período */
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(t,focus){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+    if(focus)t.focus();
   }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){
+      var k=e.key,n=null;
+      if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(k==='Home')n=tabs[0];if(k==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();pick(n,true)}
+    });
+  });
+
+  /* revelar ao rolar */
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>
