@@ -5,41 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LUMI — Automação de ofertas para afiliados</title>
 <meta name="description" content="A LUMI encontra ofertas, escreve a divulgação e publica nos seus grupos de WhatsApp e Telegram, todos os dias. Sem fidelidade, com suporte em todos os planos.">
-<meta name="theme-color" content="#06070b">
+<meta name="theme-color" content="#05060a">
 <link rel="icon" href="https://lumiofertasinteligentes.com.br/wp-content/uploads/2026/01/cropped-IMG_6257-2-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso saber programar ou ter conhecimento técnico?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A LUMI foi feita para ser simples e intuitiva. Você configura uma vez e ela trabalha sozinha."}}, {"@type": "Question", "name": "Funciona com quais plataformas?", "acceptedAnswer": {"@type": "Answer", "text": "Shopee, Mercado Livre, Amazon e Magalu (conforme o plano). Também envia para grupos de WhatsApp e Telegram."}}, {"@type": "Question", "name": "Posso cancelar quando quiser?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Não há fidelidade. Você pode cancelar a qualquer momento."}}, {"@type": "Question", "name": "Tem suporte?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Todos os planos incluem suporte para tirar dúvidas e ajudar na configuração."}}]}</script>
 <style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#06070b; --s1:#0b0d14; --s2:#10131c;
-  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
-  --tx:#eceef5; --mut:#8c92a7; --ac:#8b5cf6; --ac2:#b9a2ff; --ok:#34d399;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#05060a;--s1:#0a0c13;--s2:#0f121b;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);
+  --tx:#eef0f7;--mut:#8f95aa;
+  --v:#8b5cf6;--v2:#b9a2ff;--gold:#f5b94a;--ok:#34d399;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 ul,ol{list-style:none}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ac2);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--v2);outline-offset:3px;border-radius:8px}
 .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.08}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.05}
+
+/* granulação e brilho que segue o mouse */
+body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(139,92,246,.13),transparent 62%);opacity:0;transition:opacity .4s;will-change:transform}
+#glow.on{opacity:1}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:10px;font-size:15px;font-weight:500;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.btn-primary{background:var(--ac);color:#fff}
-.btn-primary:hover{background:#9d74f8}
-.btn-ghost{border-color:var(--line2);background:transparent}
-.btn-ghost:hover{border-color:var(--ac2);background:rgba(139,92,246,.08)}
-.btn:active{transform:translateY(1px)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:12px;font-size:15px;font-weight:600;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,background .25s}
+.btn-primary{background:linear-gradient(135deg,#9467fb,#7c3aed);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 30px -12px rgba(124,58,237,.7)}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .7s var(--ease)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 38px -12px rgba(124,58,237,.85)}
+.btn-primary:hover::after{left:130%}
+.btn-ghost{border-color:var(--line2);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--v2);background:rgba(139,92,246,.1);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(6,7,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:60;background:rgba(5,6,10,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--sp,0)*100%);background:linear-gradient(90deg,var(--v),var(--gold))}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:44px;height:44px;border-radius:50%;background:var(--s2);flex:none}
@@ -49,154 +58,287 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.08}
 .links{display:flex;align-items:center;gap:30px;font-size:14px;color:var(--mut)}
 .links a:not(.btn){transition:color .2s}
 .links a:not(.btn):hover{color:var(--tx)}
-.links .btn{height:38px;padding:0 16px;font-size:14px}
+.links .btn{height:40px;padding:0 18px;font-size:14px;border-radius:10px}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line2);background:none;border-radius:10px;cursor:pointer;align-items:center;justify-content:center}
 
 /* hero */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 72% 20%,#000 0,transparent 72%);mask-image:radial-gradient(ellipse 70% 80% at 72% 20%,#000 0,transparent 72%);opacity:.9;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 80% 12%,rgba(139,92,246,.2),transparent 70%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;padding-top:112px;padding-bottom:120px;min-height:640px;display:flex;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.14)}
-.hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);font-weight:500;margin-bottom:24px}
-.hero h1 em{font-style:normal;color:var(--ac2)}
-.hero .lead{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--mut);max-width:30em;margin-bottom:34px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 520px at 78% 40%,rgba(124,58,237,.18),transparent 70%)}
+.hero-art{position:absolute;z-index:-1;right:0;top:0;height:100%;width:auto;max-width:none;pointer-events:none;user-select:none;transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.03);transform-origin:right center;transition:transform .5s var(--ease);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 16%,rgba(0,0,0,.8) 34%,#000 50%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 16%,rgba(0,0,0,.8) 34%,#000 50%)}
+#net{position:absolute;inset:0;z-index:0;width:100%;height:100%;opacity:.75;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-top:112px;padding-bottom:120px;min-height:660px;display:flex;align-items:center}
+.copy{max-width:600px}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);margin-bottom:26px}
+.lead{font-size:clamp(1.02rem,1.5vw,1.18rem);color:#a3a9bd;max-width:30em;margin-bottom:36px}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-.assure{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap}
+.assure{margin-top:28px;display:flex;gap:10px 26px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
 .assure span{display:inline-flex;align-items:center;gap:8px}
 .assure svg{color:var(--ok)}
+.grad .wi,.grad{background:linear-gradient(100deg,#b9a2ff 0%,#f5b94a 48%,#b9a2ff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:sh 7s linear infinite}
+.grad .wi{background-clip:text}
+@keyframes sh{to{background-position:-220% 0}}
+/* palavra por palavra */
+.sp .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .12em;margin-bottom:-.12em}
+.sp .wi{display:inline-block;transform:translateY(112%);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.sp.in .wi,.sp.go .wi{transform:none}
 
-/* arte do hero como fundo: ocupa a altura toda, alinhada à direita; a esquerda se dissolve na página */
-.hero-art{position:absolute;z-index:0;right:0;top:0;height:100%;width:auto;max-width:none;pointer-events:none;user-select:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 16%,rgba(0,0,0,.8) 34%,#000 50%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 16%,rgba(0,0,0,.8) 34%,#000 50%)}
-.hero .copy{max-width:560px}
-/* strip plataformas */
-.strip{border-bottom:1px solid var(--line)}
-.strip .wrap{display:flex;align-items:center;gap:28px 40px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
-.strip ul{display:flex;gap:10px 28px;flex-wrap:wrap;font-weight:500;letter-spacing:-.01em;color:#cfd3e4}
-.strip .note{margin-left:auto;font-size:12.5px;color:var(--mut)}
+/* faixa de plataformas */
+.marq{border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;background:linear-gradient(180deg,rgba(255,255,255,.015),transparent)}
+.mtrack{display:flex;width:max-content;animation:mq 34s linear infinite}
+.marq:hover .mtrack{animation-play-state:paused}
+.mtrack ul{display:flex;align-items:center;flex:none}
+.mtrack li{display:flex;align-items:center;font-size:clamp(1.4rem,2.6vw,2.1rem);font-weight:600;letter-spacing:-.03em;color:#c7cbdd;white-space:nowrap}
+.mtrack li::after{content:"";width:9px;height:9px;margin:0 34px;background:var(--gold);transform:rotate(45deg);opacity:.9}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marq-note{text-align:center;color:var(--mut);font-size:13px;margin-top:14px}
 
 /* seções */
-section.s{padding:112px 0;border-bottom:1px solid var(--line)}
-.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
-.split .head{position:sticky;top:104px}
-.head .mono{display:block;margin-bottom:18px}
-.head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:18px}
-.head p{color:var(--mut);max-width:26em}
-.rows li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:26px 0;border-top:1px solid var(--line)}
-.rows li:last-child{border-bottom:1px solid var(--line)}
-.rows .n{font-family:var(--mono);font-size:12px;color:var(--ac2);padding-top:5px}
-.rows .n:is(:lang(pt)){}
-.rows h3{font-size:1.2rem;margin-bottom:6px}
-.rows p{color:var(--mut);max-width:34em}
+section.s{padding:120px 0;position:relative}
+.sh{max-width:760px;margin-bottom:56px}
+.sh h2{font-size:clamp(2rem,4.4vw,3.4rem);margin-bottom:16px}
+.sh p{color:var(--mut);font-size:1.08rem;max-width:34em}
 
-/* passos */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line2)}
-.steps li{position:relative;padding:0 28px 0 0}
-.sn{position:relative;display:inline-grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--bg);border:1px solid var(--ac);color:var(--ac2);font-family:var(--mono);font-size:11px;margin-bottom:26px}
-.steps h3{font-size:1.15rem;margin-bottom:8px}
-.steps p{color:var(--mut);font-size:14.5px}
+/* cartões com brilho que segue o mouse */
+.fx{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#0e1019,#090b11);overflow:hidden;transition:border-color .3s,transform .4s var(--ease);transform-style:preserve-3d}
+.fx::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.2),transparent 42%);opacity:0;transition:opacity .35s;pointer-events:none}
+.fx:hover{border-color:rgba(185,162,255,.35)}
+.fx:hover::before{opacity:1}
+.fx>*{position:relative}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.tile{padding:30px;display:flex;flex-direction:column;gap:22px;min-height:300px}
+.t7{grid-column:span 7}.t5{grid-column:span 5}
+.tile h3{font-size:1.45rem;margin-bottom:8px}
+.tile p{color:var(--mut);font-size:.98rem;max-width:30em}
+.vis{margin-top:auto}
+/* dias */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{display:flex;flex-direction:column;gap:7px;align-items:stretch}
+.day small{font-size:11.5px;color:var(--mut);text-align:center;margin-bottom:2px}
+.day i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.07);animation:lit 7s ease-in-out infinite;animation-delay:calc(var(--d)*.55s + var(--k)*.14s)}
+@keyframes lit{0%,100%{background:rgba(255,255,255,.07);box-shadow:none}10%,42%{background:linear-gradient(90deg,var(--v),var(--gold));box-shadow:0 0 18px rgba(139,92,246,.55)}56%{background:rgba(255,255,255,.07);box-shadow:none}}
+/* grupos */
+.orb{width:100%;max-width:300px;margin:0 auto;display:block}
+.orb .ln{stroke:rgba(185,162,255,.35);stroke-width:1;stroke-dasharray:3 6;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.orb .nd{fill:#1b1536;stroke:var(--v2);stroke-width:1.2}
+.orb .core{fill:var(--v)}
+.orb .rg{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 3.2s ease-out infinite;animation-delay:calc(var(--d)*.5s)}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+/* tarefas */
+.tasks{display:flex;flex-direction:column;gap:10px}
+.task{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);font-size:.95rem}
+.task .cb{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;animation:cb 9s ease-in-out infinite;animation-delay:calc(var(--i)*1.1s)}
+.task .cb svg{opacity:0;animation:ck 9s ease-in-out infinite;animation-delay:calc(var(--i)*1.1s)}
+.task .tx{flex:1;animation:tx 9s ease-in-out infinite;animation-delay:calc(var(--i)*1.1s)}
+.task .tg{font-size:12px;font-weight:600;color:var(--gold);opacity:0;animation:tg 9s ease-in-out infinite;animation-delay:calc(var(--i)*1.1s)}
+@keyframes cb{0%,10%{background:transparent;border-color:var(--line2)}20%,84%{background:var(--v);border-color:var(--v)}94%,100%{background:transparent;border-color:var(--line2)}}
+@keyframes ck{0%,10%{opacity:0}20%,84%{opacity:1}94%,100%{opacity:0}}
+@keyframes tx{0%,10%{color:var(--tx);text-decoration:none}20%,84%{color:var(--mut);text-decoration:line-through}94%,100%{color:var(--tx);text-decoration:none}}
+@keyframes tg{0%,14%{opacity:0}24%,84%{opacity:1}94%,100%{opacity:0}}
+/* escala */
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:9px}
+.dots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.07);animation:fill 8s ease-in-out infinite;animation-delay:calc(var(--n)*.16s)}
+@keyframes fill{0%,4%{background:rgba(255,255,255,.07);transform:scale(.8)}12%,82%{background:linear-gradient(135deg,var(--v),var(--gold));transform:scale(1);box-shadow:0 0 12px rgba(139,92,246,.5)}94%,100%{background:rgba(255,255,255,.07);transform:scale(.8);box-shadow:none}}
+
+/* fluxo */
+.flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px;padding-top:6px;--p:0}
+.flow::before,.flow::after{content:"";position:absolute;left:36px;top:36px;height:2px;border-radius:2px}
+.flow::before{right:36px;background:var(--line2)}
+.flow::after{width:calc((100% - 72px)*var(--p));background:linear-gradient(90deg,var(--v),var(--gold));box-shadow:0 0 18px rgba(139,92,246,.6)}
+.pk{position:absolute;left:36px;right:36px;top:32px;height:10px;pointer-events:none}
+.pk i{position:absolute;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);animation:pk 5.5s linear infinite;animation-delay:calc(var(--k)*1.8s);opacity:0}
+@keyframes pk{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+.step{position:relative;padding-right:10px}
+.node{position:relative;width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:var(--s1);border:1px solid var(--line2);color:var(--mut);transition:color .5s,border-color .5s,box-shadow .5s,background .5s,transform .5s var(--ease);margin-bottom:26px}
+.step.on .node{color:#fff;border-color:var(--v2);background:linear-gradient(160deg,rgba(139,92,246,.35),rgba(139,92,246,.08));box-shadow:0 0 40px -6px rgba(139,92,246,.65);transform:translateY(-4px)}
+.step h3{font-size:1.25rem;margin-bottom:8px}
+.step p{color:var(--mut);font-size:.96rem}
 .center-cta{margin-top:56px}
 
-/* antes/depois */
-.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:14px;overflow:hidden;margin-top:56px}
-.cmp>div{padding:34px}
-.cmp>div+div{border-left:1px solid var(--line2);background:linear-gradient(180deg,rgba(139,92,246,.07),transparent)}
-.cmp .mono{display:block;margin-bottom:20px}
-.cmp ul li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
-.cmp ul li:first-child{border-top:0}
-.cmp .no li{color:var(--mut)}
-.cmp .no li::before{content:"";flex:none;width:12px;height:1px;background:var(--mut);margin-top:12px}
-.cmp .yes li svg{flex:none;color:var(--ok);margin-top:5px}
-.notfor{margin-top:34px;color:var(--mut);font-size:14.5px;border-left:2px solid var(--line2);padding-left:16px;max-width:36em}
-.notfor b{color:var(--tx);font-weight:500}
+/* para quem */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{padding:28px;min-height:270px;display:flex;flex-direction:column}
+.card .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(139,92,246,.14);color:var(--v2);margin-bottom:auto;transition:transform .4s var(--ease),background .3s}
+.card:hover .ic{transform:translateY(-3px) rotate(-4deg);background:rgba(139,92,246,.26)}
+.card h3{font-size:1.2rem;margin:42px 0 8px}
+.card p{color:var(--mut);font-size:.95rem}
+.notfor{margin-top:22px;padding:20px 24px;border:1px dashed var(--line2);border-radius:16px;color:var(--mut);font-size:.98rem;display:flex;gap:14px;align-items:flex-start}
+.notfor svg{flex:none;margin-top:3px;color:#f87171}
+.notfor b{color:var(--tx);font-weight:600}
+
+/* rotina */
+.rot{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.rot .sh{margin:0}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--line2);border-radius:14px;background:var(--s1);margin-bottom:22px;position:relative}
+.seg button{position:relative;z-index:1;height:42px;padding:0 20px;border:0;background:none;border-radius:10px;color:var(--mut);font-size:14.5px;font-weight:600;cursor:pointer;transition:color .3s}
+.seg button[aria-pressed="true"]{color:#fff}
+.seg .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#9467fb);transition:left .45s var(--ease),width .45s var(--ease)}
+.panel{padding:28px}
+.tl{display:flex;align-items:flex-end;gap:5px;height:150px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tl i{flex:1;border-radius:4px 4px 0 0;height:4px;background:rgba(255,255,255,.1);transition:height .7s var(--ease),background .5s;transition-delay:calc(var(--n)*18ms)}
+.tl.lumi i{background:linear-gradient(180deg,var(--gold),var(--v))}
+.tl-ax{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin:8px 0 22px}
+.lst{position:relative;display:grid}
+.lst ul{grid-area:1/1;transition:opacity .4s,transform .5s var(--ease)}
+.lst li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.lst li:first-child{border-top:0}
+.lst .no li{color:var(--mut)}
+.lst .no li::before{content:"";flex:none;width:12px;height:1.5px;background:#f87171;margin-top:12px}
+.lst .yes li svg{flex:none;color:var(--ok);margin-top:5px}
+.lst .yes{opacity:0;transform:translateY(10px);pointer-events:none}
+.panel.on .no{opacity:0;transform:translateY(-10px);pointer-events:none}
+.panel.on .yes{opacity:1;transform:none;pointer-events:auto}
+.ilus{color:var(--mut);font-size:12.5px;margin-top:14px}
 
 /* planos */
-.tablist{display:inline-flex;padding:4px;border:1px solid var(--line2);border-radius:12px;background:var(--s1);margin:40px 0 36px;flex-wrap:wrap}
-.tablist button{height:40px;padding:0 20px;border:0;background:none;border-radius:8px;color:var(--mut);font-size:14px;font-weight:500;cursor:pointer;transition:color .2s,background .2s}
-.tablist button:hover{color:var(--tx)}
-.tablist button[aria-selected="true"]{background:var(--s2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tablist{position:relative;display:inline-flex;padding:4px;border:1px solid var(--line2);border-radius:14px;background:var(--s1);margin:0 0 34px;flex-wrap:wrap}
+.tablist button{position:relative;z-index:1;height:42px;padding:0 22px;border:0;background:none;border-radius:10px;color:var(--mut);font-size:14.5px;font-weight:600;cursor:pointer;transition:color .3s}
+.tablist button[aria-selected="true"]{color:#fff}
+.tablist .ind{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;border-radius:10px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);transition:left .45s var(--ease),width .45s var(--ease)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
 .plans[hidden]{display:none}
-.plan{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:14px;padding:30px 28px;background:var(--s1)}
-.plan.featured{border-color:var(--ac);background:linear-gradient(180deg,rgba(139,92,246,.1),var(--s1) 55%)}
-.plan-top{min-height:28px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.plan h3{font-size:1.15rem}
-.plan-flag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac2);border:1px solid rgba(185,162,255,.4);border-radius:99px;padding:3px 9px;white-space:nowrap}
-.plan-sub{color:var(--mut);font-size:14px;margin-top:4px}
-.plan-price{display:flex;align-items:baseline;gap:6px;margin-top:26px;font-variant-numeric:tabular-nums}
-.plan-price .cur{font-size:1.05rem;color:var(--mut)}
-.plan-price .val{font-size:clamp(2.2rem,3.6vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.plan{display:flex;flex-direction:column;padding:32px 28px;border-radius:22px}
+.plan.featured{border-color:transparent;background:linear-gradient(180deg,rgba(139,92,246,.14),#0a0c13 60%)}
+.plan.featured::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),#8b5cf6,#f5b94a,#8b5cf6 60%,#b9a2ff,#8b5cf6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+@keyframes spin{to{--a:360deg}}
+.plan-top{min-height:30px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan h3{font-size:1.2rem}
+.plan-flag{font-size:12px;font-weight:600;color:#1a1033;background:linear-gradient(135deg,var(--gold),#ffd98a);border-radius:99px;padding:4px 11px;white-space:nowrap}
+.plan-sub{color:var(--mut);font-size:14.5px;margin-top:4px}
+.plan-price{display:flex;align-items:baseline;gap:6px;margin-top:28px;font-variant-numeric:tabular-nums}
+.plan-price .cur{font-size:1.1rem;color:var(--mut)}
+.plan-price .val{font-size:clamp(2.4rem,3.8vw,3.2rem);font-weight:600;letter-spacing:-.045em;line-height:1;display:inline-block}
 .plan-price .per{color:var(--mut);font-size:.95rem}
 .plan-eq{height:22px;margin-top:8px;color:var(--mut);font-size:13.5px}
 .plan ul{margin:22px 0 28px;border-top:1px solid var(--line);flex:1}
-.plan li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:#cfd3e4}
-.plan li svg{flex:none;color:var(--ac2);margin-top:5px}
+.plan li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.2px;color:#cfd3e4}
+.plan li svg{flex:none;color:var(--v2);margin-top:5px}
 .plan .btn{width:100%}
 .plans-note{margin-top:22px;color:var(--mut);font-size:13.5px}
 
 /* faq */
+.faq{max-width:820px}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:1.08rem;font-weight:500;letter-spacing:-.02em}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-size:1.15rem;font-weight:500;letter-spacing:-.02em;transition:color .25s}
+.faq summary:hover{color:var(--v2)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--tx),var(--tx)) center/12px 1.5px no-repeat,linear-gradient(var(--tx),var(--tx)) center/1.5px 12px no-repeat;transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{color:var(--mut);padding:0 40px 26px 0;max-width:38em}
+.faq summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:linear-gradient(var(--tx),var(--tx)) center/12px 1.5px no-repeat,linear-gradient(var(--tx),var(--tx)) center/1.5px 12px no-repeat;transition:transform .35s var(--ease),background-color .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:rgba(139,92,246,.18)}
+.faq details[open] p{animation:fd .45s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
+.faq details p{color:var(--mut);padding:0 56px 28px 0;max-width:40em}
 
 /* cta final */
-.final{position:relative;overflow:hidden;padding:128px 0;text-align:left}
-.final::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 360px at 85% 100%,rgba(139,92,246,.22),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%);pointer-events:none}
-.final .wrap{position:relative}
-.final h2{font-size:clamp(2rem,4.6vw,3.6rem);max-width:15em;margin-bottom:20px}
-.final p{color:var(--mut);margin-bottom:32px;max-width:30em}
+.final{position:relative;overflow:hidden;padding:150px 0;isolation:isolate}
+.aur{position:absolute;inset:0;z-index:-1}
+.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:dr 16s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:520px;height:520px;background:#6d28d9;left:-6%;bottom:-40%}
+.aur i:nth-child(2){width:440px;height:440px;background:#b9791f;right:6%;top:-30%;animation-delay:-6s;opacity:.35}
+.aur i:nth-child(3){width:380px;height:380px;background:#8b5cf6;right:-4%;bottom:-30%;animation-delay:-11s}
+@keyframes dr{to{transform:translate(70px,-50px) scale(1.15)}}
+.final h2{font-size:clamp(2.2rem,5.4vw,4.4rem);max-width:13em;margin-bottom:22px}
+.final p{color:#a3a9bd;font-size:1.1rem;margin-bottom:34px;max-width:30em}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* reveal */
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+/* revelar */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--dl,0s)}
 .js .rv.in{opacity:1;transform:none}
-.js .steps li:nth-child(2){transition-delay:.08s}.js .steps li:nth-child(3){transition-delay:.16s}.js .steps li:nth-child(4){transition-delay:.24s}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .rv{opacity:1;transform:none;transition:none}
-  .pipe li,.pipe li .bar,.console-h .live i{animation:none}
-}
 
-/* responsivo */
+@media(max-width:1000px){
+  .bento{grid-template-columns:1fr 1fr}.t7,.t5{grid-column:span 2}
+  .who{grid-template-columns:1fr 1fr}
+  .rot{grid-template-columns:1fr;gap:40px}
+}
 @media(max-width:960px){
   .hero .wrap{min-height:0;padding-top:8px;padding-bottom:72px}
-  .hero-art{position:relative;display:block;right:auto;top:auto;height:auto;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:84% 50%;margin:0 0 -8px;
+  .hero-art{position:relative;display:block;right:auto;top:auto;height:auto;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:84% 50%;margin:0 0 -8px;transform:none;z-index:-1;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 100%),linear-gradient(180deg,transparent,#000 14%,#000 78%,transparent);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent,#000 14%,#000 100%),linear-gradient(180deg,transparent,#000 14%,#000 78%,transparent);mask-composite:intersect}
-  .split{grid-template-columns:1fr;gap:40px}
-  .split .head{position:static}
-  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
-  .steps::before{display:none}
+  #net{opacity:.5}
   .plans{grid-template-columns:1fr}
-  section.s{padding:80px 0}
-  .strip .note{margin-left:0}
+  section.s{padding:84px 0}
+  .flow{grid-template-columns:1fr;gap:34px;padding-left:0}
+  .flow::before,.flow::after{left:35px;top:36px;width:2px!important;right:auto}
+  .flow::before{bottom:36px;height:auto}
+  .flow::after{height:calc((100% - 72px)*var(--p))}
+  .pk{display:none}
+  .step{display:grid;grid-template-columns:72px 1fr;gap:0 20px;padding-right:0}
+  .step .node{grid-row:span 2;margin:0}
+  .step h3{align-self:end}
 }
 @media(max-width:700px){
   .burger{display:inline-flex}
   .links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:18px 24px 24px;flex-direction:column;align-items:stretch;gap:4px}
   .links.open{display:flex}
   .links a:not(.btn){padding:12px 0;border-bottom:1px solid var(--line);color:var(--tx);font-size:16px}
-  .links .btn{margin-top:14px;height:48px}
-  .steps{grid-template-columns:1fr}
-  .cmp{grid-template-columns:1fr}
-  .cmp>div+div{border-left:0;border-top:1px solid var(--line2)}
-  .cmp>div{padding:26px}
-  .final{padding:88px 0}
+  .links .btn{margin-top:14px;height:50px}
+  .bento,.who{grid-template-columns:1fr}.t7,.t5{grid-column:auto}
+  .tile{min-height:0;padding:24px}
+  .card{min-height:0}.card h3{margin-top:28px}
   .tablist{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .final{padding:96px 0}
   .cta-row .btn{flex:1}
+  .dots{grid-template-columns:repeat(8,1fr)}
 }
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.sp .wi{opacity:1;transform:none}
+  #net,#glow{display:none}
+  .mtrack{flex-wrap:wrap;width:auto}
+}
+
+/* ===== efeitos extras ===== */
+#grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s;
+  background-image:linear-gradient(rgba(185,162,255,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(185,162,255,.17) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(230px circle at var(--gx,50%) var(--gy,50%),#000,transparent 72%);mask-image:radial-gradient(230px circle at var(--gx,50%) var(--gy,50%),#000,transparent 72%)}
+#grid.on{opacity:1}
+main,footer{position:relative;z-index:2}
+.nav{z-index:60}
+.beam{position:absolute;z-index:-1;left:-10%;right:-10%;top:0;height:100%;pointer-events:none;overflow:hidden}
+.beam::before{content:"";position:absolute;top:-20%;bottom:-20%;width:26%;left:-30%;background:linear-gradient(100deg,transparent,rgba(185,162,255,.10),rgba(245,185,74,.07),transparent);transform:skewX(-20deg);animation:bm 9s ease-in-out infinite}
+@keyframes bm{0%,15%{left:-30%}70%,100%{left:120%}}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(139,92,246,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.22) 1px,transparent 1px);background-size:64px 64px;
+  transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;animation:fl 4s linear infinite;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%);opacity:.55}
+@keyframes fl{to{background-position:0 64px,0 0}}
+.toasts{position:absolute;z-index:3;right:max(24px,calc((100% - 1160px)/2 + 24px));bottom:20px;width:268px;height:176px;pointer-events:none}
+.toast{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid rgba(185,162,255,.28);background:rgba(12,10,26,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 40px -16px #000,0 0 0 1px rgba(255,255,255,.02) inset;opacity:0;animation:ts 9s var(--ease) infinite;animation-delay:calc(var(--i)*3s)}
+.toast .ti{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--v),#6d28d9);color:#fff;box-shadow:0 0 16px rgba(139,92,246,.7)}
+.toast b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.toast small{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+@keyframes ts{0%{opacity:0;transform:translateY(28px) scale(.96)}6%{opacity:1;transform:none}30%{opacity:1;transform:translateY(-70px) scale(.97)}36%,100%{opacity:0;transform:translateY(-96px) scale(.94)}}
+.mtrack.rev{animation-direction:reverse;animation-duration:44s;margin-top:8px}
+.mtrack.rev li{font-size:clamp(1.1rem,2vw,1.55rem);color:transparent;-webkit-text-stroke:1px rgba(185,162,255,.5)}
+.mtrack.rev li::after{background:var(--v);opacity:.8}
+.fx::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),transparent 0,transparent 70%,rgba(185,162,255,.9) 86%,rgba(245,185,74,.9) 94%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;animation:spin 5s linear infinite;pointer-events:none}
+.fx:hover::after{opacity:1}
+.plan.featured::after{opacity:1}
+#como-funciona{overflow:hidden}
+#como-funciona::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 100%,rgba(139,92,246,.14),transparent 70%)}
+.node::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 0 rgba(139,92,246,.6);opacity:0}
+.step.on .node::after{animation:np 2.8s ease-out infinite;opacity:1}
+@keyframes np{0%{box-shadow:0 0 0 0 rgba(139,92,246,.55)}100%{box-shadow:0 0 0 22px rgba(139,92,246,0)}}
+.rays{position:absolute;z-index:-1;left:50%;top:50%;width:1400px;height:1400px;margin:-700px 0 0 -700px;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(185,162,255,.14) 0 3deg,transparent 3deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 62%);mask-image:radial-gradient(circle,#000 0,transparent 62%);animation:rot 80s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+section.s{padding:104px 0}
+@media(max-width:960px){.toasts{right:24px;bottom:28px;width:240px}.hero::after{height:30%}section.s{padding:76px 0}}
+@media(max-width:560px){.toasts{display:none}}
+@media(prefers-reduced-motion:reduce){#grid{display:none}.toast{opacity:1;position:relative;margin-bottom:8px}.toasts{height:auto}.toast:nth-child(n+2){display:none}.rays{display:none}}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
+<div id="grid" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap">
@@ -217,82 +359,133 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </header>
 
 <main id="top">
-<!-- HERO -->
-<section class="hero">
-  <img class="hero-art" src="https://lumiofertasinteligentes.com.br/wp-content/uploads/2026/01/hero-venda-LUMI-4.webp" alt="Interface da LUMI: ofertas, filas e grupos em um só painel" decoding="async" fetchpriority="high">
+<section class="hero" id="hero">
+  <img class="hero-art" id="art" src="https://lumiofertasinteligentes.com.br/wp-content/uploads/2026/01/hero-venda-LUMI-4.webp" alt="Interface da LUMI: ofertas, filas e grupos em um só painel" decoding="async" fetchpriority="high">
+  <div class="beam" aria-hidden="true"></div>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="toasts" aria-hidden="true">
+    <div class="toast" style="--i:0"><span class="ti"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Oferta encontrada</b><small>Shopee, Mercado Livre, Amazon</small></span></div>
+    <div class="toast" style="--i:1"><span class="ti"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Texto criado com IA</b><small>Pronto para publicar</small></span></div>
+    <div class="toast" style="--i:2"><span class="ti"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Publicado nos grupos</b><small>WhatsApp e Telegram</small></span></div>
+  </div>
   <div class="wrap">
     <div class="copy">
-      <span class="eyebrow mono"><i></i>Automação de ofertas para afiliados</span>
-      <h1>Suas ofertas nos grupos, <em>todo dia</em>, sem você postar.</h1>
-      <p class="lead">A LUMI encontra as ofertas, escreve a divulgação e publica nos seus grupos de WhatsApp e Telegram. Você configura uma vez e usa o tempo para escalar.</p>
-      <div class="cta-row">
+      <h1 data-split="go">Suas ofertas nos grupos, todo dia, sem você postar.</h1>
+      <p class="lead rv" style="--dl:.5s">A LUMI encontra as ofertas, escreve a divulgação e publica nos seus grupos de WhatsApp e Telegram. Você configura uma vez e usa o tempo para escalar.</p>
+      <div class="cta-row rv" style="--dl:.65s">
         <a href="#planos" class="btn btn-primary">Ver planos</a>
         <a href="#como-funciona" class="btn btn-ghost">Como funciona</a>
       </div>
-      <div class="assure mono">
-        <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem fidelidade</span>
-        <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Suporte em todos os planos</span>
+      <div class="assure rv" style="--dl:.8s">
+        <span><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem fidelidade</span>
+        <span><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Suporte em todos os planos</span>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- plataformas -->
-<div class="strip">
-  <div class="wrap">
-    <span class="mono">Integra com</span>
+<div class="marq" aria-label="Plataformas">
+  <div class="mtrack" aria-hidden="true">
     <ul><li>Shopee</li><li>Mercado Livre</li><li>Amazon</li><li>Magalu</li><li>WhatsApp</li><li>Telegram</li></ul>
-    <span class="note">Magalu e Telegram conforme o plano.</span>
+    <ul><li>Shopee</li><li>Mercado Livre</li><li>Amazon</li><li>Magalu</li><li>WhatsApp</li><li>Telegram</li></ul>
   </div>
+  <div class="mtrack rev" aria-hidden="true">
+    <ul><li>Busca</li><li>Texto com IA</li><li>Filas</li><li>Disparo em massa</li><li>Espelhamento</li><li>Roteador</li></ul>
+    <ul><li>Busca</li><li>Texto com IA</li><li>Filas</li><li>Disparo em massa</li><li>Espelhamento</li><li>Roteador</li></ul>
+  </div>
+  <p class="marq-note">Integra com Shopee, Mercado Livre, Amazon, Magalu, WhatsApp e Telegram. Magalu e Telegram conforme o plano.</p>
 </div>
 
 <!-- O QUE É -->
 <section class="s" id="solucoes">
-  <div class="wrap split">
-    <div class="head rv">
-      <span class="mono">01 — O que é</span>
-      <h2>Uma rotina de divulgação que roda sozinha.</h2>
-      <p>Automação criada para afiliados e gestores de grupos que querem vender todos os dias sem depender de postar na mão.</p>
+  <div class="wrap">
+    <div class="sh"><h2 data-split>Divulgar deixa de ser tarefa. Vira rotina que roda.</h2>
+      <p class="rv">Automação para afiliados e gestores de grupos que querem vender todos os dias sem depender de postar na mão.</p></div>
+    <div class="bento">
+      <article class="fx tile t7 rv">
+        <div><h3>Divulgação todos os dias</h3><p>Ofertas publicadas automaticamente nos seus grupos, sem você precisar postar.</p></div>
+        <div class="vis days" aria-hidden="true">
+          <div class="day" style="--d:0"><small>seg</small><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+          <div class="day" style="--d:1"><small>ter</small><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+          <div class="day" style="--d:2"><small>qua</small><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+          <div class="day" style="--d:3"><small>qui</small><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+          <div class="day" style="--d:4"><small>sex</small><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+          <div class="day" style="--d:5"><small>sáb</small><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+          <div class="day" style="--d:6"><small>dom</small><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+        </div>
+      </article>
+      <article class="fx tile t5 rv" style="--dl:.1s">
+        <div><h3>Grupos sempre ativos</h3><p>Engajamento e vendas constantes, mesmo quando você não está online.</p></div>
+        <svg class="vis orb" viewBox="0 0 300 170" aria-hidden="true">
+          <g class="lns"><line class="ln" x1="150" y1="85" x2="55" y2="40"/><line class="ln" x1="150" y1="85" x2="245" y2="40"/><line class="ln" x1="150" y1="85" x2="40" y2="105"/><line class="ln" x1="150" y1="85" x2="260" y2="105"/><line class="ln" x1="150" y1="85" x2="95" y2="150"/><line class="ln" x1="150" y1="85" x2="205" y2="150"/></g>
+          <g><circle class="nd" cx="55" cy="40" r="9"/><circle class="rg" cx="55" cy="40" r="9" style="--d:0"/><circle class="nd" cx="245" cy="40" r="9"/><circle class="rg" cx="245" cy="40" r="9" style="--d:1"/><circle class="nd" cx="40" cy="105" r="9"/><circle class="rg" cx="40" cy="105" r="9" style="--d:2"/><circle class="nd" cx="260" cy="105" r="9"/><circle class="rg" cx="260" cy="105" r="9" style="--d:3"/><circle class="nd" cx="95" cy="150" r="9"/><circle class="rg" cx="95" cy="150" r="9" style="--d:4"/><circle class="nd" cx="205" cy="150" r="9"/><circle class="rg" cx="205" cy="150" r="9" style="--d:5"/></g>
+          <circle class="core" cx="150" cy="85" r="15"/><circle class="rg" cx="150" cy="85" r="15" style="--d:0"/>
+        </svg>
+      </article>
+      <article class="fx tile t5 rv">
+        <div><h3>Menos trabalho manual</h3><p>Acabou a rotina de buscar, escrever e postar oferta por oferta.</p></div>
+        <div class="vis tasks" aria-hidden="true">
+          <div class="task" style="--i:0"><span class="cb"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx">Buscar oferta</span><span class="tg">LUMI</span></div>
+          <div class="task" style="--i:1"><span class="cb"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx">Escrever o texto</span><span class="tg">LUMI</span></div>
+          <div class="task" style="--i:2"><span class="cb"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx">Postar no grupo</span><span class="tg">LUMI</span></div>
+        </div>
+      </article>
+      <article class="fx tile t7 rv" style="--dl:.1s">
+        <div><h3>Escala sem esforço diário</h3><p>Gerencie dezenas de grupos e números sem depender de esforço diário.</p></div>
+        <div class="vis dots" aria-hidden="true" id="dots"></div>
+      </article>
     </div>
-    <ul class="rows rv"><li><span class="n">01</span><div><h3>Divulgação todos os dias</h3><p>Ofertas publicadas automaticamente nos seus grupos, sem você precisar postar.</p></div></li><li><span class="n">02</span><div><h3>Grupos sempre ativos</h3><p>Engajamento e vendas constantes, mesmo quando você não está online.</p></div></li><li><span class="n">03</span><div><h3>Menos trabalho manual</h3><p>Acabou a rotina de buscar, escrever e postar oferta por oferta.</p></div></li><li><span class="n">04</span><div><h3>Escala sem esforço diário</h3><p>Gerencie dezenas de grupos e números sem depender de esforço diário.</p></div></li></ul>
   </div>
 </section>
 
 <!-- COMO FUNCIONA -->
-<section class="s" id="como-funciona">
+<section class="s" id="como-funciona" style="background:linear-gradient(180deg,transparent,rgba(139,92,246,.05),transparent)">
   <div class="wrap">
-    <div class="head rv">
-      <span class="mono">02 — Como funciona</span>
-      <h2>Você configura uma vez. A LUMI executa todos os dias.</h2>
-    </div>
-    <ol class="steps"><li class="rv"><span class="sn">01</span><h3>Busca ofertas</h3><p>Encontra ofertas automaticamente nas plataformas: Shopee, Mercado Livre, Amazon e Magalu.</p></li><li class="rv"><span class="sn">02</span><h3>Gera os textos</h3><p>Cria com IA o texto de divulgação de cada oferta, sem você escrever nada.</p></li><li class="rv"><span class="sn">03</span><h3>Organiza e publica</h3><p>Distribui nos grupos e filas que você configurou.</p></li><li class="rv"><span class="sn">04</span><h3>Mantém ativo</h3><p>Seus grupos continuam recebendo ofertas com frequência, todos os dias.</p></li></ol>
-    <div class="center-cta rv"><a href="#planos" class="btn btn-primary">Ver planos</a></div>
+    <div class="sh"><h2 data-split>Você configura uma vez. A LUMI executa todos os dias.</h2></div>
+    <ol class="flow" id="flow">
+      <div class="pk" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+      <li class="step"><div class="node"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></div><h3>Busca ofertas</h3><p>Encontra ofertas automaticamente nas plataformas: Shopee, Mercado Livre, Amazon e Magalu.</p></li>
+      <li class="step"><div class="node"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 11h14M5 16h8"/><path d="M17.5 14.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="currentColor" stroke="none"/></svg></div><h3>Gera os textos</h3><p>Cria com IA o texto de divulgação de cada oferta, sem você escrever nada.</p></li>
+      <li class="step"><div class="node"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="4.5" rx="1.5"/><rect x="4" y="10" width="16" height="4.5" rx="1.5"/><rect x="4" y="16" width="10" height="4" rx="1.5"/></svg></div><h3>Organiza e publica</h3><p>Distribui nos grupos e filas que você configurou.</p></li>
+      <li class="step"><div class="node"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l2.5 1.5"/></svg></div><h3>Mantém ativo</h3><p>Seus grupos continuam recebendo ofertas com frequência, todos os dias.</p></li>
+    </ol>
   </div>
 </section>
 
 <!-- PARA QUEM -->
 <section class="s" id="para-quem">
-  <div class="wrap split">
-    <div class="head rv">
-      <span class="mono">03 — Para quem</span>
-      <h2>Feita para quem divulga oferta todo dia.</h2>
-      <div class="notfor"><b>Não é para</b> quem espera ganho rápido sem estrutura, nem para quem não quer automatizar processos.</div>
+  <div class="wrap">
+    <div class="sh"><h2 data-split>Para quem divulga oferta todo dia.</h2></div>
+    <div class="who">
+      <article class="fx card rv tilt"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8"/><path d="M12 12c0-4 2.5-6 6-6 0 4-2 6-6 6z"/><path d="M12 14c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg></div><h3>Afiliados iniciantes</h3><p>Que querem consistência e não sabem por onde começar a divulgar.</p></article>
+      <article class="fx card rv tilt" style="--dl:.08s"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></div><h3>Afiliados avançados</h3><p>Que já vendem e querem escalar sem aumentar o trabalho manual.</p></article>
+      <article class="fx card rv tilt" style="--dl:.16s"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 14.8c2.5-.4 4.5.8 5 3.7"/></svg></div><h3>Gestores de grupos</h3><p>De WhatsApp ou Telegram que precisam manter volume de ofertas diário.</p></article>
+      <article class="fx card rv tilt" style="--dl:.24s"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></div><h3>Quem quer vender no automático</h3><p>Sem depender de postar manualmente todos os dias.</p></article>
     </div>
-    <ul class="rows rv"><li><span class="n">→</span><div><h3>Afiliados iniciantes</h3><p>Que querem consistência e não sabem por onde começar a divulgar.</p></div></li><li><span class="n">→</span><div><h3>Afiliados avançados</h3><p>Que já vendem e querem escalar sem aumentar o trabalho manual.</p></div></li><li><span class="n">→</span><div><h3>Gestores de grupos</h3><p>De WhatsApp ou Telegram que precisam manter volume de ofertas diário.</p></div></li><li><span class="n">→</span><div><h3>Quem quer vender no automático</h3><p>Sem depender de postar manualmente todos os dias.</p></div></li></ul>
+    <div class="notfor rv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>Não é para</b> quem espera ganho rápido sem estrutura, nem para quem não quer automatizar processos.</span></div>
   </div>
 </section>
 
-<!-- PROBLEMA -->
+<!-- ROTINA -->
 <section class="s">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="mono">04 — O problema</span>
-      <h2>Você já sabe que oferta vende. O que falta é rotina.</h2>
-    </div>
-    <div class="cmp rv">
-      <div class="no"><span class="mono">Divulgando na mão</span><ul><li>Falta de tempo para divulgar</li><li>Inconsistência nos grupos</li><li>Cansaço de postar manualmente</li><li>Dificuldade de manter frequência</li></ul></div>
-      <div class="yes"><span class="mono" style="color:var(--ac2)">Com a LUMI</span><ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Divulgação rodando todos os dias</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos recebendo ofertas com regularidade</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nada de postar na mão</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frequência mantida pelas filas</span></li></ul></div>
+  <div class="wrap rot">
+    <div class="sh"><h2 data-split>Você já sabe que oferta vende. O que falta é rotina.</h2>
+      <p class="rv">Alterne e veja a diferença na frequência de divulgação ao longo do dia.</p></div>
+    <div class="rv">
+      <div class="seg" id="seg" role="group" aria-label="Comparar">
+        <span class="pill" id="pill"></span>
+        <button type="button" aria-pressed="true" data-s="0">Divulgando na mão</button>
+        <button type="button" aria-pressed="false" data-s="1">Com a LUMI</button>
+      </div>
+      <div class="fx panel" id="panel">
+        <div class="tl" id="tl" aria-hidden="true"></div>
+        <div class="tl-ax" aria-hidden="true"><span>manhã</span><span>tarde</span><span>noite</span></div>
+        <div class="lst">
+          <ul class="no"><li>Falta de tempo para divulgar</li><li>Inconsistência nos grupos</li><li>Cansaço de postar manualmente</li><li>Dificuldade de manter frequência</li></ul>
+          <ul class="yes"><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Divulgação rodando todos os dias</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos recebendo ofertas com regularidade</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nada de postar na mão</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frequência mantida pelas filas</span></li></ul>
+        </div>
+        <p class="ilus">Ilustração da frequência de divulgação, sem valores reais.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -300,78 +493,75 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- PLANOS -->
 <section class="s" id="planos">
   <div class="wrap">
-    <div class="head rv">
-      <span class="mono">05 — Planos</span>
-      <h2>Escolha pelo tamanho da sua operação.</h2>
-      <p>O que muda entre os planos é o número de números conectados, grupos e automações. Cancele quando quiser.</p>
-    </div>
-    <div class="rv"><div class="tablist" role="tablist" aria-label="Período de cobrança"><button role="tab" id="tab-mensal" aria-controls="panel-mensal" aria-selected="true" tabindex="0" data-p="mensal">Mensal</button><button role="tab" id="tab-trimestral" aria-controls="panel-trimestral" aria-selected="false" tabindex="-1" data-p="trimestral">Trimestral</button><button role="tab" id="tab-semestral" aria-controls="panel-semestral" aria-selected="false" tabindex="-1" data-p="semestral">Semestral</button><button role="tab" id="tab-anual" aria-controls="panel-anual" aria-selected="false" tabindex="-1" data-p="anual">Anual</button></div><div class="plans" role="tabpanel" id="panel-mensal" aria-labelledby="tab-mensal"><article class="plan">
+    <div class="sh"><h2 data-split>Escolha pelo tamanho da sua operação.</h2>
+      <p class="rv">O que muda entre os planos é o número de números conectados, grupos e automações. Cancele quando quiser.</p></div>
+    <div class="rv"><div class="tablist" role="tablist" aria-label="Período de cobrança"><span class="ind"></span><button role="tab" id="tab-mensal" aria-controls="panel-mensal" aria-selected="true" tabindex="0" data-p="mensal">Mensal</button><button role="tab" id="tab-trimestral" aria-controls="panel-trimestral" aria-selected="false" tabindex="-1" data-p="trimestral">Trimestral</button><button role="tab" id="tab-semestral" aria-controls="panel-semestral" aria-selected="false" tabindex="-1" data-p="semestral">Semestral</button><button role="tab" id="tab-anual" aria-controls="panel-anual" aria-selected="false" tabindex="-1" data-p="anual">Anual</button></div><div class="plans" role="tabpanel" id="panel-mensal" aria-labelledby="tab-mensal"><article class="fx plan">
   <header><div class="plan-top"><h3>Afiliado Básico</h3></div><p class="plan-sub">1 número · 20 grupos</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">97</span><span class="per">/mês</span></div>
   <div class="plan-eq">&nbsp;</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 número conectado no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>20 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 monitoramento de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 espelhamento</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre e Amazon</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gerenciador de grupos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 divulgador automático</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 roteador de envios</span></li></ul>
   <a class="btn btn-ghost" href="https://pay.kiwify.com.br/5iyyXOe?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Básico</a>
-</article><article class="plan featured">
+</article><article class="fx plan featured">
   <header><div class="plan-top"><h3>Afiliado Pro</h3><span class="plan-flag">Mais popular</span></div><p class="plan-sub">3 números · 50 grupos</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">187</span><span class="per">/mês</span></div>
   <div class="plan-eq">&nbsp;</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 roteadores de envios</span></li></ul>
   <a class="btn btn-primary" href="https://pay.kiwify.com.br/BZcBEAI?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Pro</a>
-</article><article class="plan">
+</article><article class="fx plan">
   <header><div class="plan-top"><h3>Afiliado Master</h3></div><p class="plan-sub">6 números · grupos ilimitados</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">247</span><span class="per">/mês</span></div>
   <div class="plan-eq">&nbsp;</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 roteadores de envios</span></li></ul>
   <a class="btn btn-ghost" href="https://pay.kiwify.com.br/rSxiT3z?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Master</a>
-</article></div><div class="plans" role="tabpanel" id="panel-trimestral" aria-labelledby="tab-trimestral" hidden><article class="plan">
+</article></div><div class="plans" role="tabpanel" id="panel-trimestral" aria-labelledby="tab-trimestral" hidden><article class="fx plan">
   <header><div class="plan-top"><h3>Afiliado Básico</h3></div><p class="plan-sub">1 número · 20 grupos</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">261,90</span><span class="per">/tri</span></div>
   <div class="plan-eq">≈ R$ 87/mês</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 número conectado no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>20 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 monitoramento de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 espelhamento</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre e Amazon</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gerenciador de grupos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 divulgador automático</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 roteador de envios</span></li></ul>
   <a class="btn btn-ghost" href="https://pay.kiwify.com.br/0Uob0rA?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Básico</a>
-</article><article class="plan featured">
+</article><article class="fx plan featured">
   <header><div class="plan-top"><h3>Afiliado Pro</h3><span class="plan-flag">Mais popular</span></div><p class="plan-sub">3 números · 50 grupos</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">504,90</span><span class="per">/tri</span></div>
   <div class="plan-eq">≈ R$ 168/mês</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 roteadores de envios</span></li></ul>
   <a class="btn btn-primary" href="https://pay.kiwify.com.br/gOgfbPA?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Pro</a>
-</article><article class="plan">
+</article><article class="fx plan">
   <header><div class="plan-top"><h3>Afiliado Master</h3></div><p class="plan-sub">6 números · grupos ilimitados</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">666,90</span><span class="per">/tri</span></div>
   <div class="plan-eq">≈ R$ 222/mês</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 roteadores de envios</span></li></ul>
   <a class="btn btn-ghost" href="https://pay.kiwify.com.br/ekVjArs?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Master</a>
-</article></div><div class="plans" role="tabpanel" id="panel-semestral" aria-labelledby="tab-semestral" hidden><article class="plan">
+</article></div><div class="plans" role="tabpanel" id="panel-semestral" aria-labelledby="tab-semestral" hidden><article class="fx plan">
   <header><div class="plan-top"><h3>Afiliado Básico</h3></div><p class="plan-sub">1 número · 20 grupos</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">497</span><span class="per">/sem</span></div>
   <div class="plan-eq">≈ R$ 83/mês</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 número conectado no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>20 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 monitoramento de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 espelhamento</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre e Amazon</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gerenciador de grupos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 divulgador automático</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 roteador de envios</span></li></ul>
   <a class="btn btn-ghost" href="https://pay.kiwify.com.br/yUkC1Um?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Básico</a>
-</article><article class="plan featured">
+</article><article class="fx plan featured">
   <header><div class="plan-top"><h3>Afiliado Pro</h3><span class="plan-flag">Mais popular</span></div><p class="plan-sub">3 números · 50 grupos</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">953,70</span><span class="per">/sem</span></div>
   <div class="plan-eq">≈ R$ 159/mês</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 roteadores de envios</span></li></ul>
   <a class="btn btn-primary" href="https://pay.kiwify.com.br/x9x6FL2?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Pro</a>
-</article><article class="plan">
+</article><article class="fx plan">
   <header><div class="plan-top"><h3>Afiliado Master</h3></div><p class="plan-sub">6 números · grupos ilimitados</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">1.259,70</span><span class="per">/sem</span></div>
   <div class="plan-eq">≈ R$ 210/mês</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grupos ilimitados no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 roteadores de envios</span></li></ul>
   <a class="btn btn-ghost" href="https://pay.kiwify.com.br/HnKJjfC?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Master</a>
-</article></div><div class="plans" role="tabpanel" id="panel-anual" aria-labelledby="tab-anual" hidden><article class="plan">
+</article></div><div class="plans" role="tabpanel" id="panel-anual" aria-labelledby="tab-anual" hidden><article class="fx plan">
   <header><div class="plan-top"><h3>Afiliado Básico</h3></div><p class="plan-sub">1 número · 20 grupos</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">873</span><span class="per">/ano</span></div>
   <div class="plan-eq">≈ R$ 73/mês</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 número conectado no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>20 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 monitoramento de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 espelhamento</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre e Amazon</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gerenciador de grupos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 divulgador automático</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 roteador de envios</span></li></ul>
   <a class="btn btn-ghost" href="https://pay.kiwify.com.br/cN0j3Td?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Básico</a>
-</article><article class="plan featured">
+</article><article class="fx plan featured">
   <header><div class="plan-top"><h3>Afiliado Pro</h3><span class="plan-flag">Mais popular</span></div><p class="plan-sub">3 números · 50 grupos</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">1.683</span><span class="per">/ano</span></div>
   <div class="plan-eq">≈ R$ 140/mês</div>
   <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 números conectados no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no WhatsApp</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disparador em massa (campanha)</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6 filas de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 monitoramentos de ofertas</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 espelhamentos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shopee, Mercado Livre, Amazon e Magalu</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 grupos no Telegram</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8 divulgadores automáticos</span></li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 roteadores de envios</span></li></ul>
   <a class="btn btn-primary" href="https://pay.kiwify.com.br/NYhNadY?afid=rTBlpWvM" target="_blank" rel="noopener">Assinar Pro</a>
-</article><article class="plan">
+</article><article class="fx plan">
   <header><div class="plan-top"><h3>Afiliado Master</h3></div><p class="plan-sub">6 números · grupos ilimitados</p></header>
   <div class="plan-price"><span class="cur">R$</span><span class="val">2.223</span><span class="per">/ano</span></div>
   <div class="plan-eq">≈ R$ 185/mês</div>
@@ -384,64 +574,161 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <!-- FAQ -->
 <section class="s" id="faq">
-  <div class="wrap split">
-    <div class="head rv">
-      <span class="mono">06 — FAQ</span>
-      <h2>Perguntas frequentes.</h2>
-    </div>
+  <div class="wrap">
+    <div class="sh"><h2 data-split>Perguntas frequentes.</h2></div>
     <div class="faq rv"><details><summary>Preciso saber programar ou ter conhecimento técnico?</summary><p>Não. A LUMI foi feita para ser simples e intuitiva. Você configura uma vez e ela trabalha sozinha.</p></details><details><summary>Funciona com quais plataformas?</summary><p>Shopee, Mercado Livre, Amazon e Magalu (conforme o plano). Também envia para grupos de WhatsApp e Telegram.</p></details><details><summary>Posso cancelar quando quiser?</summary><p>Sim. Não há fidelidade. Você pode cancelar a qualquer momento.</p></details><details><summary>Tem suporte?</summary><p>Sim. Todos os planos incluem suporte para tirar dúvidas e ajudar na configuração.</p></details></div>
   </div>
 </section>
 
 <!-- CTA FINAL -->
 <section class="final">
-  <div class="wrap rv">
-    <h2>Coloque a divulgação dos seus grupos para rodar.</h2>
-    <p>Escolha um plano, configure uma vez e deixe a LUMI publicar as ofertas todos os dias.</p>
-    <a href="#planos" class="btn btn-primary">Ver planos</a>
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 data-split>Coloque a divulgação dos seus grupos para rodar.</h2>
+    <p class="rv">Escolha um plano, configure uma vez e deixe a LUMI publicar as ofertas todos os dias.</p>
+    <a href="#planos" class="btn btn-primary rv" style="--dl:.15s">Ver planos</a>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>LUMI — Ofertas com Inteligência</span>
-    <span>© 2026 · Todos os direitos reservados</span>
-  </div>
-</footer>
+<footer><div class="wrap"><span>LUMI — Ofertas com Inteligência</span><span>© 2026 · Todos os direitos reservados</span></div></footer>
 
 <script>
 (function(){
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
   /* menu mobile */
-  var b=document.getElementById('burger'),l=document.getElementById('links');
+  var b=$('#burger'),l=$('#links');
   function setMenu(o){l.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
   b.addEventListener('click',function(){setMenu(!l.classList.contains('open'))});
   l.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
 
-  /* abas de período */
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function pick(t,focus){
-    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
-      document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
-    if(focus)t.focus();
+  /* títulos palavra por palavra */
+  var idx=0;
+  function split(n){
+    [].slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){
+        var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
+        parts.forEach(function(p){
+          if(!p)return;
+          if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}
+          var w=document.createElement('span');w.className='wd';
+          var i=document.createElement('span');i.className='wi';i.style.setProperty('--i',idx++);i.textContent=p;w.appendChild(i);f.appendChild(w);
+        });
+        c.parentNode.replaceChild(f,c);
+      }else if(c.nodeType===1){split(c)}
+    });
+  }
+  $$('[data-split]').forEach(function(h){idx=0;var t=h.textContent;h.setAttribute('aria-label',t);split(h);h.classList.add('sp');
+    if(h.getAttribute('data-split')==='go'){requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('go')})})}});
+
+  /* revelar ao rolar */
+  var rv=$$('.rv,.sp:not(.go)');
+  if('IntersectionObserver' in window&&!RM){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(e){io.observe(e)});
+  }else rv.forEach(function(e){e.classList.add('in')});
+
+  /* brilho do cursor, brilho nos cartões e inclinação */
+  var gridEl=$('#grid'),glow=$('#glow'),gx=0,gy=0,tx=0,ty=0,gr=0;
+  if(FINE&&!RM){
+    window.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;glow.classList.add('on');gridEl.classList.add('on');gridEl.style.setProperty('--gx',e.clientX+'px');gridEl.style.setProperty('--gy',e.clientY+'px');if(!gr)gr=requestAnimationFrame(gl)},{passive:true});
+    document.addEventListener('pointerleave',function(){glow.classList.remove('on');gridEl.classList.remove('on')});
+    function gl(){gx+=(tx-gx)*.14;gy+=(ty-gy)*.14;glow.style.transform='translate('+gx+'px,'+gy+'px)';gr=(Math.abs(tx-gx)+Math.abs(ty-gy)>.5)?requestAnimationFrame(gl):0}
+    document.addEventListener('pointermove',function(e){
+      var c=e.target.closest&&e.target.closest('.fx');if(!c)return;
+      var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+      if(c.classList.contains('tilt')||c.classList.contains('plan')){
+        var px=x/r.width-.5,py=y/r.height-.5;c.style.transform='rotateX('+(-py*5)+'deg) rotateY('+(px*6)+'deg) translateY(-3px)'}
+    },{passive:true});
+    document.addEventListener('pointerout',function(e){var c=e.target.closest&&e.target.closest('.fx');if(c&&!c.contains(e.relatedTarget))c.style.transform=''},{passive:true});
+    var hero=$('#hero'),art=$('#art');
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();art.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*-16+'px');art.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*-10+'px')},{passive:true});
+  }
+
+  /* progresso de rolagem + fluxo */
+  var nav=$('.nav'),flow=$('#flow'),steps=$$('.step',flow);
+  function onScroll(){
+    var h=document.documentElement,sp=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);nav.style.setProperty('--sp',sp.toFixed(4));
+    var r=flow.getBoundingClientRect(),vh=innerHeight;
+    var p=Math.max(0,Math.min(1,(vh*.78-r.top)/(r.height+vh*.1)));
+    if(RM)p=1;
+    flow.style.setProperty('--p',p.toFixed(3));
+    steps.forEach(function(s,i){s.classList.toggle('on',p>=(i/(steps.length))+.06||RM)});
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  /* pontos da seção de escala */
+  var dots=$('#dots'),dh='';for(var i=0;i<36;i++)dh+='<i style="--n:'+((i%12)+Math.floor(i/12)*2)+'"></i>';dots.innerHTML=dh;
+
+  /* rotina: manual x LUMI */
+  var tl=$('#tl'),bars='';for(var i=0;i<24;i++)bars+='<i style="--n:'+i+'"></i>';tl.innerHTML=bars;
+  var tbars=$$('i',tl),MAN=[0,0,0,0,0,0,0,0,62,0,0,0,0,48,0,0,0,0,0,0,38,0,0,0],LUMI=[0,0,0,0,0,0,40,56,70,84,60,78,92,66,80,72,88,62,76,90,58,70,44,0];
+  var seg=$('#seg'),pill=$('#pill'),panel=$('#panel'),sb=$$('button',seg);
+  function setSeg(n){
+    sb.forEach(function(x,i){x.setAttribute('aria-pressed',i===n)});
+    var t=sb[n];pill.style.left=t.offsetLeft+'px';pill.style.width=t.offsetWidth+'px';
+    panel.classList.toggle('on',n===1);tl.classList.toggle('lumi',n===1);
+    var d=n===1?LUMI:MAN;tbars.forEach(function(x,i){x.style.height=(d[i]||4)+(d[i]?'%':'px')});
+  }
+  sb.forEach(function(x,i){x.addEventListener('click',function(){setSeg(i)})});
+  setSeg(0);addEventListener('resize',function(){setSeg(panel.classList.contains('on')?1:0)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setSeg(panel.classList.contains('on')?1:0)});
+
+  /* planos: abas com indicador */
+  var tabs=$$('[role=tab]'),ind=$('.tablist .ind');
+  function mv(t){ind.style.left=t.offsetLeft+'px';ind.style.width=t.offsetWidth+'px'}
+  function pick(t,f){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+    mv(t);if(f)t.focus();
+    if(!RM){$$('.val',document.getElementById(t.getAttribute('aria-controls'))).forEach(function(v,i){v.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:520,delay:i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})}
   }
   tabs.forEach(function(t,i){
     t.addEventListener('click',function(){pick(t)});
-    t.addEventListener('keydown',function(e){
-      var k=e.key,n=null;
-      if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];
-      if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+    t.addEventListener('keydown',function(e){var k=e.key,n=null;
+      if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
       if(k==='Home')n=tabs[0];if(k==='End')n=tabs[tabs.length-1];
-      if(n){e.preventDefault();pick(n,true)}
-    });
+      if(n){e.preventDefault();pick(n,true)}});
   });
+  var cur=tabs.filter(function(t){return t.getAttribute('aria-selected')==='true'})[0];mv(cur);addEventListener('resize',function(){mv(tabs.filter(function(t){return t.getAttribute('aria-selected')==='true'})[0])});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){mv(tabs.filter(function(t){return t.getAttribute('aria-selected')==='true'})[0])});
 
-  /* revelar ao rolar */
-  var els=[].slice.call(document.querySelectorAll('.rv'));
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-  els.forEach(function(e){io.observe(e)});
+  /* rede de partículas do hero */
+  var cv=$('#net');
+  if(cv&&!RM){
+    var cx=cv.getContext('2d'),W=0,H=0,P=[],K=[],m={x:-999,y:-999},run=false,raf=0;
+    function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+      var n=Math.round(Math.min(78,W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,g:Math.random()<.14,r:Math.random()*1.2+.8})}
+    function draw(){
+      cx.clearRect(0,0,W,H);
+      for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        var dx=p.x-m.x,dy=p.y-m.y,dd=dx*dx+dy*dy;if(dd<14000){var f=(1-dd/14000)*.9;p.x+=dx/Math.sqrt(dd+1)*f;p.y+=dy/Math.sqrt(dd+1)*f}}
+      for(var i=0;i<P.length;i++){var a=P[i];
+        for(var j=i+1;j<P.length;j++){var c=P[j],dx=a.x-c.x,dy=a.y-c.y,d2=dx*dx+dy*dy;
+          if(d2<15000){var al=(1-d2/15000)*.26;cx.strokeStyle=(a.g||c.g)?'rgba(245,185,74,'+al+')':'rgba(167,139,250,'+al+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(c.x,c.y);cx.stroke()}}
+        var mx=a.x-m.x,my=a.y-m.y,md=mx*mx+my*my;
+        if(md<26000){cx.strokeStyle='rgba(185,162,255,'+((1-md/26000)*.5)+')';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(m.x,m.y);cx.stroke()}
+        cx.fillStyle=a.g?'rgba(245,185,74,.9)':'rgba(185,162,255,.75)';cx.beginPath();cx.arc(a.x,a.y,a.r,0,6.283);cx.fill()}
+      if(Math.random()<.07&&K.length<9){var a0=P[(Math.random()*P.length)|0],best=null,bd=1e9;
+        for(var q=0;q<P.length;q++){var o=P[q];if(o===a0)continue;var ddx=o.x-a0.x,ddy=o.y-a0.y,d3=ddx*ddx+ddy*ddy;if(d3<15000&&d3>1500&&d3<bd&&Math.random()<.5){bd=d3;best=o}}
+        if(best)K.push({a:a0,b:best,t:0,s:.018+Math.random()*.02})}
+      for(var k=K.length-1;k>=0;k--){var kk=K[k];kk.t+=kk.s;if(kk.t>=1){K.splice(k,1);continue}
+        var kx=kk.a.x+(kk.b.x-kk.a.x)*kk.t,ky=kk.a.y+(kk.b.y-kk.a.y)*kk.t,gr2=cx.createRadialGradient(kx,ky,0,kx,ky,9);
+        gr2.addColorStop(0,'rgba(255,214,130,.95)');gr2.addColorStop(1,'rgba(245,185,74,0)');cx.fillStyle=gr2;cx.beginPath();cx.arc(kx,ky,9,0,6.283);cx.fill()}
+      if(run)raf=requestAnimationFrame(draw);
+    }
+    function start(){if(!run){run=true;raf=requestAnimationFrame(draw)}}function stop(){run=false;cancelAnimationFrame(raf)}
+    size();addEventListener('resize',size);
+    $('#hero').addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top},{passive:true});
+    $('#hero').addEventListener('pointerleave',function(){m.x=m.y=-999});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting&&!document.hidden?start():stop()}).observe($('#hero'))}else start();
+    document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+  }
 })();
 </script>
 </body>
